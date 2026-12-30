@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOS Metrology Visibility Lab</title>
+<style>
+  :root {
+    --font-sans: "Segoe UI", "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    --font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+
+    --bg: #FFFFFF;
+    --surface: #F5F5F7;
+    --ink: #111111;
+    --ink-muted: #575B5F;
+    --line: #D8DCE0;
+    --line-soft: #ECEFF2;
+    --accent: #0F4C81;
+    --accent-soft: #F2F6FA;
+    --verm: #B83A2D;
+    --verm-soft: #FAF2F1;
+
+    --text-heading: 1.45rem;
+    --text-body: 1rem;
+    --text-sm: 0.875rem;
+
+    --max-w: 1180px;
+    --prose-w: 68ch;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-padding-top: 72px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .header-inner {
+    max-width: var(--max-w);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-links a {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Segmented Controls */
+  .segmented {
+    display: inline-flex;
+    align-items: stretch;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .segmented.full { display: flex; width: 100%; }
+  .segmented input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+  .segmented label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-radius: 2px;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    user-select: none;
+  }
+  .segmented.full label { flex: 1 1 auto; padding: 5px 5px; }
+  .segmented input[type="radio"]:checked + label {
+    background: #FFFFFF;
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.08);
+  }
+  .segmented input[type="radio"]:focus-visible + label {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+  .lang-toggle label { padding: 3px 9px; font-size: var(--text-sm); }
+
+  /* Main Tab Bar */
+  .tab-bar {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--line);
+    margin: 18px 0 0;
+    gap: 4px;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-bar input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+  .tab-bar label {
+    padding: 10px 14px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    user-select: none;
+  }
+  .tab-bar label:hover { color: var(--ink); }
+  .tab-bar input[type="radio"]:checked + label {
+    color: var(--accent);
+    font-weight: 700;
+    border-bottom-color: var(--accent);
+  }
+  .tab-bar input[type="radio"]:focus-visible + label {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  /* Layout */
+  .container {
+    width: 100%;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+    min-width: 0;
+  }
+  .masthead {
+    padding: 20px 0 0;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.028em;
+  }
+  .masthead-sub {
+    margin: 0;
+    max-width: 74ch;
+    font-size: var(--text-body);
+    color: var(--ink-muted);
+  }
+
+  .tab-panel { display: none; padding: 22px 0 36px; }
+  .tab-panel.active { display: block; }
+
+  .section-band {
+    padding: 26px 0 18px;
+    border-top: 1px solid var(--line);
+    margin-top: 26px;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: var(--text-heading);
+    font-weight: 700;
+    line-height: 1.26;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    margin: 20px 0 8px;
+    font-size: var(--text-body);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  p { margin: 0 0 12px; max-width: var(--prose-w); }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; max-width: var(--prose-w); }
+  li { margin-bottom: 7px; }
+  code { font-family: var(--font-mono); font-size: var(--text-sm); }
+  .var { font-style: italic; }
+
+  /* Workbench */
+  .wb-grid {
+    display: grid;
+    grid-template-columns: 396px minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+  }
+  .wb-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+  }
+  .control-row { display: flex; flex-direction: column; gap: 4px; }
+  .control-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: var(--text-sm);
+    color: var(--ink);
+  }
+  .control-head > span:first-child { font-weight: 500; }
+  .control-val { font-weight: 600; color: var(--accent); white-space: nowrap; }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+    margin: 3px 0 1px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 1px var(--accent);
+    transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+  input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .wb-caveat {
+    margin: 4px 0 0;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .wb-stage { min-width: 0; }
+  .readout-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding-bottom: 11px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .readout-label { font-size: var(--text-sm); color: var(--ink-muted); line-height: 1.3; margin-bottom: 2px; }
+  .readout-value { font-size: var(--text-body); font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .readout-value.accent { color: var(--accent); }
+  .readout-value.verm { color: var(--verm); }
+  .readout-sub { font-size: 0.8125rem; color: var(--ink-muted); margin-top: 2px; }
+
+  .plot-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #FFFFFF;
+    border: 1px solid var(--line-soft);
+  }
+  .pair-svg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .svg-title-sm {
+    margin: 0 0 6px;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 8px;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .swatch-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .swatch-box { width: 12px; height: 10px; display: inline-block; border-radius: 1px; border: 1px solid #D8DCE0; flex-shrink: 0; }
+  .swatch-line { width: 16px; height: 2.4px; background: var(--accent); display: inline-block; flex-shrink: 0; }
+  .swatch-dash { width: 16px; height: 0; border-top: 2px dotted var(--verm); display: inline-block; flex-shrink: 0; }
+  .swatch-ac { width: 16px; height: 0; border-top: 2px dashed #2C3136; display: inline-block; flex-shrink: 0; }
+
+  /* Diagnostic strip (Tab 5) */
+  .cv-diag-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 14px;
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .cv-diag-title { font-size: var(--text-sm); font-weight: 500; color: var(--ink-muted); margin-bottom: 2px; }
+  .cv-diag-val { font-size: var(--text-sm); font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .cv-diag-val.accent { color: var(--accent); }
+  .cv-diag-val.verm { color: var(--verm); }
+  .cv-diag-sub { font-size: 0.8125rem; color: var(--ink-muted); margin-top: 2px; }
+
+  /* Paired 2-State / 4-State (Tab 5) */
+  .paired-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .cc-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    margin-top: 10px;
+    padding: 11px 13px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .cc-footer {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .cc-stats { display: flex; flex-wrap: wrap; gap: 12px; font-size: var(--text-sm); }
+  .cc-stats strong { color: var(--accent); }
+  .primary-btn {
+    padding: 7px 14px;
+    background: var(--accent);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .primary-btn:hover { background: #0B3A63; }
+
+  /* Equations & Tables */
+  .eq {
+    margin: 12px 0 16px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-left: 2px solid var(--accent);
+    overflow-x: auto;
+    font-size: var(--text-body);
+    line-height: 1.72;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 12px 0 20px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: 1.52;
+    min-width: 640px;
+  }
+  thead th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  thead th.num, tbody td.num { text-align: right; white-space: nowrap; }
+  tbody td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .bib-list {
+    max-width: 84ch;
+    padding-left: 20px;
+    font-size: var(--text-sm);
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+  .bib-list li { margin-bottom: 5px; }
+  .bib-list strong { color: var(--ink); }
+
+  footer {
+    padding: 20px 0 36px;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  @media (max-width: 1000px) {
+    .wb-grid { grid-template-columns: 1fr; }
+    .pair-svg-grid { grid-template-columns: 1fr; }
+    .paired-grid { grid-template-columns: 1fr; }
+    .readout-strip, .cv-diag-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .container, .header-inner { padding: 0 16px; }
+    .nav-links { display: none; }
+    .cc-controls { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .readout-strip, .cv-diag-strip { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" data-i18n="brand">MOS Metrology Visibility Lab</a>
+    <div class="header-right">
+      <div class="segmented lang-toggle" role="radiogroup" aria-label="Language">
+        <input type="radio" name="site-lang" id="lang-en" value="en" checked>
+        <label for="lang-en">EN</label>
+        <input type="radio" name="site-lang" id="lang-zh" value="zh">
+        <label for="lang-zh">繁中</label>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="top">
+  <div class="masthead">
+    <h1 data-i18n="h1">MOS Defect Metrology Visibility Maps</h1>
+    <p class="masthead-sub" data-i18n="subtitle">Native physical coordinate systems for Conductance, C-V Hysteresis, Stretch-out &amp; Hump, Charge Pumping, and NMP Kinetic Freezing.</p>
+    <div class="tab-bar" role="tablist" aria-label="Metrology tabs">
+      <input type="radio" name="lab-tab" id="tab-1" value="1" checked>
+      <label for="tab-1" data-i18n="tab1">1. Conductance (Gₚ/ω)</label>
+      <input type="radio" name="lab-tab" id="tab-2" value="2">
+      <label for="tab-2" data-i18n="tab2">2. C-V Hysteresis</label>
+      <input type="radio" name="lab-tab" id="tab-3" value="3">
+      <label for="tab-3" data-i18n="tab3">3. C-V Hump &amp; Stretch-out</label>
+      <input type="radio" name="lab-tab" id="tab-4" value="4">
+      <label for="tab-4" data-i18n="tab4">4. Charge Pumping</label>
+      <input type="radio" name="lab-tab" id="tab-5" value="5">
+      <label for="tab-5" data-i18n="tab5">5. NMP Kinetics Lab</label>
+    </div>
+  </div>
+
+  <!-- ================= TAB 1: CONDUCTANCE METHOD ================= -->
+  <section class="tab-panel active" id="panel-1" role="tabpanel">
+    <div class="wb-grid">
+      <div class="wb-controls">
+        <div class="control-row">
+          <span class="control-head"><span data-i18n="lbl_sub">Substrate type</span></span>
+          <div class="segmented full" role="radiogroup">
+            <input type="radio" name="t1-sub" id="t1-p" value="p" checked><label for="t1-p">p-Si (holes)</label>
+            <input type="radio" name="t1-sub" id="t1-n" value="n"><label for="t1-n">n-Si (electrons)</label>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-head"><span data-i18n="lbl_diel">Dielectric (WKB slope)</span></span>
+          <div class="segmented full" role="radiogroup">
+            <input type="radio" name="t1-mat" id="t1-si" value="sio2" checked><label for="t1-si">SiO₂ (5.08)</label>
+            <input type="radio" name="t1-mat" id="t1-bi" value="bilayer"><label for="t1-bi">HfO₂/0.8nm IL</label>
+            <input type="radio" name="t1-mat" id="t1-hf" value="hfo2"><label for="t1-hf">HfO₂ (2.25)</label>
+          </div>
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t1-fmin"><span><span class="var">f</span><sub>min</sub></span><span class="control-val" id="t1-val-fmin">100 Hz</span></label>
+          <input type="range" id="t1-fmin" min="1" max="4" step="0.25" value="2">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t1-fmax"><span><span class="var">f</span><sub>max</sub></span><span class="control-val" id="t1-val-fmax">1.0 MHz</span></label>
+          <input type="range" id="t1-fmax" min="5" max="7" step="0.25" value="6">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t1-T"><span><span class="var">T</span></span><span class="control-val" id="t1-val-T">300 K</span></label>
+          <input type="range" id="t1-T" min="200" max="450" step="5" value="300">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t1-sig"><span>log₁₀(<span class="var">σ</span><sub>0</sub>/cm²)</span><span class="control-val" id="t1-val-sig">−15.0</span></label>
+          <input type="range" id="t1-sig" min="-17" max="-13" step="0.25" value="-15">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t1-eb"><span>NMP barrier <span class="var">E<sub>B</sub></span></span><span class="control-val" id="t1-val-eb">0.00 eV</span></label>
+          <input type="range" id="t1-eb" min="0" max="0.60" step="0.02" value="0">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t1-ss"><span>Potential fluc. <span class="var">σ<sub>s</sub></span></span><span class="control-val" id="t1-val-ss">1.5 kT/q</span></label>
+          <input type="range" id="t1-ss" min="0" max="4" step="0.25" value="1.5">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t1-dit"><span>log₁₀(<span class="var">D<sub>it</sub></span>)</span><span class="control-val" id="t1-val-dit">11.0</span></label>
+          <input type="range" id="t1-dit" min="9" max="14" step="0.25" value="11">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t1-eot"><span>EOT</span><span class="control-val" id="t1-val-eot">1.5 nm</span></label>
+          <input type="range" id="t1-eot" min="0.8" max="5.0" step="0.1" value="1.5">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t1-jg"><span>Leakage log₁₀(<span class="var">J<sub>G</sub></span>/A·cm⁻²)</span><span class="control-val" id="t1-val-jg">−5.0</span></label>
+          <input type="range" id="t1-jg" min="-8" max="0" step="0.5" value="-5">
+        </div>
+        <p class="wb-caveat" data-i18n="t1_cav">Uses electron WKB decay slope as baseline; real hole barriers in p-Si differ. Weak-coupling assumes q²D_it &lt; C_ox.</p>
+      </div>
+
+      <div class="wb-stage">
+        <div class="readout-strip">
+          <div><div class="readout-label" data-i18n="t1_r1">Interface energy window</div><div class="readout-value accent" id="t1-o-ew">--</div><div class="readout-sub" id="t1-o-ew-s">--</div></div>
+          <div><div class="readout-label" data-i18n="t1_r2">Max border depth</div><div class="readout-value" id="t1-o-xd">--</div><div class="readout-sub" id="t1-o-xd-s">--</div></div>
+          <div><div class="readout-label" data-i18n="t1_r3">Peak factor f_D(σ_s)</div><div class="readout-value" id="t1-o-fd">--</div><div class="readout-sub" id="t1-o-fd-s">--</div></div>
+          <div><div class="readout-label" data-i18n="t1_r4">Parasitic audit</div><div class="readout-value" id="t1-o-par">--</div><div class="readout-sub" id="t1-o-par-s">--</div></div>
+        </div>
+        <svg id="t1-svg" class="plot-svg" viewBox="0 0 680 320" aria-label="Conductance method visibility map"></svg>
+        <div class="legend-row" id="t1-leg"></div>
+      </div>
+    </div>
+
+    <div class="section-band">
+      <h2 data-i18n="t1_th_h2">Conductance Method Model, Parameters &amp; Limits</h2>
+      <div class="eq">
+        <span class="var">τ</span>(<span class="var">E<sub>T</sub>, x</span><sub>int</sub>) = (<span class="var">σ</span><sub>0</sub><span class="var">v</span><sub>th</sub><span class="var">N</span><sub>maj</sub>)⁻¹ exp[(Δ<span class="var">E</span><sub>maj</sub> + <span class="var">E<sub>B</sub></span>)/(<span class="var">k<sub>B</sub>T</span>)] exp(2<span class="var">κx</span><sub>int</sub>), &nbsp;&nbsp; <span class="var">ωτ</span><sub>peak</sub> ≈ 1.98
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="pc_p">Parameter</th><th data-i18n="pc_r">Physical Role</th><th data-i18n="pc_e">Impact on (E_T − E_V, x_int) Window</th></tr></thead>
+          <tbody>
+            <tr><td><strong>[f_min, f_max]</strong></td><td data-i18n="t1_p1r">AC conductance frequency sweep range.</td><td data-i18n="t1_p1e">Sets the diagonal fast (right/left edge near band) and slow (upper boundary) cuts of the visibility parallelogram.</td></tr>
+            <tr><td><strong>p-Si / n-Si, T</strong></td><td data-i18n="t1_p2r">Majority-carrier half-gap and lattice temperature.</td><td data-i18n="t1_p2e">Midgap E_i blocks minority-carrier half-gap due to weak-inversion generation/recombination response; raising T shifts the window toward midgap.</td></tr>
+            <tr><td><strong>σ_s, D_it, J_G</strong></td><td data-i18n="t1_p3r">Surface potential fluctuation, trap density, and gate leakage.</td><td data-i18n="t1_p3e">σ_s broadens and lowers peak factor f_D; q²D_it &gt; C_ox violates weak-coupling; high J_G swamps G_p/ω at f_min.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bib-list">
+        <li><strong>Nicollian, E. H., &amp; Brews, J. R. (1982).</strong> <em>MOS Physics and Technology</em>. Wiley. ISBN <code>978-0471085003</code></li>
+        <li><strong>Martens, K. et al. (2008).</strong> On the correct extraction of interface trap density of MOS devices with high-mobility semiconductor substrates. <em>IEEE Trans. Electron Devices</em> 55(2), 547–556. <code>10.1109/TED.2007.912365</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: C-V HYSTERESIS ================= -->
+  <section class="tab-panel" id="panel-2" role="tabpanel">
+    <div class="wb-grid">
+      <div class="wb-controls">
+        <div class="control-row">
+          <span class="control-head"><span data-i18n="lbl_diel">Dielectric (WKB slope)</span></span>
+          <div class="segmented full" role="radiogroup">
+            <input type="radio" name="t2-mat" id="t2-si" value="sio2" checked><label for="t2-si">SiO₂ (5.08)</label>
+            <input type="radio" name="t2-mat" id="t2-bi" value="bilayer"><label for="t2-bi">HfO₂/0.8nm IL</label>
+            <input type="radio" name="t2-mat" id="t2-hf" value="hfo2"><label for="t2-hf">HfO₂ (2.25)</label>
+          </div>
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t2-tox"><span>Physical <span class="var">t</span><sub>ox</sub></span><span class="control-val" id="t2-val-tox">4.0 nm</span></label>
+          <input type="range" id="t2-tox" min="2.0" max="8.0" step="0.2" value="4.0">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t2-fmin"><span>Min field <span class="var">F</span><sub>min</sub></span><span class="control-val" id="t2-val-fmin">−3.0 MV/cm</span></label>
+          <input type="range" id="t2-fmin" min="-6" max="0" step="0.5" value="-3">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t2-fmax"><span>Max field <span class="var">F</span><sub>max</sub></span><span class="control-val" id="t2-val-fmax">+5.0 MV/cm</span></label>
+          <input type="range" id="t2-fmax" min="1" max="8" step="0.5" value="5">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t2-rate"><span>Sweep rate <span class="var">r</span> (d<span class="var">V<sub>G</sub></span>/d<span class="var">t</span>)</span><span class="control-val" id="t2-val-rate">0.20 V/s</span></label>
+          <input type="range" id="t2-rate" min="-2" max="1" step="0.25" value="-0.7">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t2-hold"><span>Turnaround <span class="var">t</span><sub>hold</sub></span><span class="control-val" id="t2-val-hold">1.0 s</span></label>
+          <input type="range" id="t2-hold" min="0" max="100" step="1" value="1">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t2-T"><span><span class="var">T</span></span><span class="control-val" id="t2-val-T">300 K</span></label>
+          <input type="range" id="t2-T" min="200" max="450" step="5" value="300">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t2-eb"><span>NMP barrier <span class="var">E<sub>B</sub></span></span><span class="control-val" id="t2-val-eb">0.40 eV</span></label>
+          <input type="range" id="t2-eb" min="0" max="1.0" step="0.05" value="0.40">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t2-nbt"><span>Border trap log₁₀(<span class="var">N<sub>bt</sub></span>/cm⁻³)</span><span class="control-val" id="t2-val-nbt">18.5</span></label>
+          <input type="range" id="t2-nbt" min="17" max="20" step="0.25" value="18.5">
+        </div>
+        <p class="wb-caveat" data-i18n="t2_cav">Shows first-order electrostatic wedge (0.1 eV/nm per MV/cm) and trapezoidal WKB thinning. Opposite-sign hysteresis can indicate mobile ions (+Q_m) rather than charge trapping.</p>
+      </div>
+
+      <div class="wb-stage">
+        <div class="readout-strip">
+          <div><div class="readout-label" data-i18n="t2_r1">Active border shell</div><div class="readout-value verm" id="t2-o-shell">--</div><div class="readout-sub" id="t2-o-shell-s">--</div></div>
+          <div><div class="readout-label" data-i18n="t2_r2">Effective t_eff</div><div class="readout-value" id="t2-o-teff">--</div><div class="readout-sub" id="t2-o-teff-s">--</div></div>
+          <div><div class="readout-label" data-i18n="t2_r3">Mid-shell weight</div><div class="readout-value" id="t2-o-wt">--</div><div class="readout-sub" id="t2-o-wt-s">1 − x/t_ox</div></div>
+          <div><div class="readout-label" data-i18n="t2_r4">Est. ΔV_FB,hys</div><div class="readout-value accent" id="t2-o-dv">--</div><div class="readout-sub" id="t2-o-dv-s">vs 10 mV LOD</div></div>
+        </div>
+        <svg id="t2-svg" class="plot-svg" viewBox="0 0 680 320" aria-label="C-V hysteresis electrostatic wedge map"></svg>
+        <div class="legend-row" id="t2-leg"></div>
+      </div>
+    </div>
+
+    <div class="section-band">
+      <h2 data-i18n="t2_th_h2">C-V Hysteresis Electrostatic Wedge &amp; Border-Trap Shell</h2>
+      <div class="eq">
+        <span class="var">E</span><sub>lo</sub>(<span class="var">x</span>) = 0.1<span class="var">F</span><sub>min</sub><span class="var">x</span>, &nbsp;&nbsp; <span class="var">E</span><sub>hi</sub>(<span class="var">x</span>) = <span class="var">E<sub>g</sub></span> + 0.1<span class="var">F</span><sub>max</sub><span class="var">x</span>, &nbsp;&nbsp; Δ<span class="var">V</span><sub>FB,hys</sub> = (<span class="var">qN<sub>bt</sub></span>/<span class="var">ε</span><sub>ox</sub>) ∫<sub><span class="var">x</span>min</sub><sup><span class="var">x</span>max</sup> (<span class="var">t</span><sub>ox</sub> − <span class="var">x</span>) d<span class="var">x</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="pc_p">Parameter</th><th data-i18n="pc_r">Physical Role</th><th data-i18n="pc_e">Impact on (x_int, E_T,0) Map</th></tr></thead>
+          <tbody>
+            <tr><td><strong>[F_min, F_max]</strong></td><td data-i18n="t2_p1r">Oxide electric-field sweep span.</td><td data-i18n="t2_p1e">Opens the electrostatic wedge; states outside never cross E_F and produce zero hysteresis regardless of τ.</td></tr>
+            <tr><td><strong>r, t_hold, E_B</strong></td><td data-i18n="t2_p2r">Voltage ramp rate, turnaround hold, and NMP barrier.</td><td data-i18n="t2_p2e">Controls t_eff = ΔV_G/r + t_hold and shifts the finite-thickness border-trap shell [x_min, x_max].</td></tr>
+            <tr><td><strong>t_ox, N_bt</strong></td><td data-i18n="t2_p3r">Oxide thickness and volumetric border-trap density.</td><td data-i18n="t2_p3e">Charges near the gate lose electrostatic leverage via (1 − x/t_ox).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bib-list">
+        <li><strong>Fleetwood, D. M. (1992).</strong> "Border traps" in MOS devices. <em>IEEE Trans. Nucl. Sci.</em> 39(2), 269–271. <code>10.1109/23.277495</code></li>
+        <li><strong>Heiman, F. P., &amp; Warfield, G. (1965).</strong> The effects of oxide traps on the MOS capacitance. <em>IEEE Trans. Electron Devices</em> 12(4), 167–178. <code>10.1109/T-ED.1965.15475</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: C-V HUMP & STRETCH-OUT ================= -->
+  <section class="tab-panel" id="panel-3" role="tabpanel">
+    <div class="wb-grid">
+      <div class="wb-controls">
+        <div class="control-row">
+          <span class="control-head"><span data-i18n="t3_shape">D_it(E) spectral shape</span></span>
+          <div class="segmented full" role="radiogroup">
+            <input type="radio" name="t3-shp" id="t3-pk" value="peaked" checked><label for="t3-pk" data-i18n="t3_pk">Peaked Gaussian</label>
+            <input type="radio" name="t3-shp" id="t3-fl" value="flat"><label for="t3-fl" data-i18n="t3_fl">Flat uniform</label>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-head"><span data-i18n="t3_fhf">HF probe frequency f_HF</span></span>
+          <div class="segmented full" role="radiogroup">
+            <input type="radio" name="t3-fhf" id="t3-f100k" value="1e5"><label for="t3-f100k">100 kHz</label>
+            <input type="radio" name="t3-fhf" id="t3-f1m" value="1e6" checked><label for="t3-f1m">1 MHz</label>
+            <input type="radio" name="t3-fhf" id="t3-f10m" value="1e7"><label for="t3-f10m">10 MHz</label>
+          </div>
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t3-flf"><span>LF / QS freq <span class="var">f</span><sub>LF</sub></span><span class="control-val" id="t3-val-flf">10 Hz</span></label>
+          <input type="range" id="t3-flf" min="-1" max="3" step="0.25" value="1">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t3-tsw"><span>DC sweep time <span class="var">t</span><sub>sweep</sub></span><span class="control-val" id="t3-val-tsw">10 s</span></label>
+          <input type="range" id="t3-tsw" min="-1" max="2" step="0.25" value="1">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t3-dit"><span>Peak log₁₀(<span class="var">D<sub>it</sub></span>/cm⁻²eV⁻¹)</span><span class="control-val" id="t3-val-dit">12.0</span></label>
+          <input type="range" id="t3-dit" min="10" max="13.5" step="0.1" value="12">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t3-na"><span>Doping log₁₀(<span class="var">N<sub>A</sub></span>/cm⁻³)</span><span class="control-val" id="t3-val-na">17.0</span></label>
+          <input type="range" id="t3-na" min="15" max="18" step="0.25" value="17">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t3-eot"><span>EOT</span><span class="control-val" id="t3-val-eot">1.5 nm</span></label>
+          <input type="range" id="t3-eot" min="0.8" max="5.0" step="0.1" value="1.5">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t3-tau"><span>Test defect log₁₀(<span class="var">τ</span>/s)</span><span class="control-val" id="t3-val-tau">−7.0</span></label>
+          <input type="range" id="t3-tau" min="-9" max="3" step="0.2" value="-7">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t3-jg"><span>Leakage log₁₀(<span class="var">J<sub>G</sub></span>/A·cm⁻²)</span><span class="control-val" id="t3-val-jg">−6.0</span></label>
+          <input type="range" id="t3-jg" min="-8" max="0" step="0.5" value="-6">
+        </div>
+        <p class="wb-caveat" data-i18n="t3_cav">High-Low Berglund extraction assumes zero C_it at f_HF and full equilibrium at f_LF. Fast peaked D_it(E) produces an upward hump, not smooth stretch-out.</p>
+      </div>
+
+      <div class="wb-stage">
+        <div class="readout-strip">
+          <div><div class="readout-label" data-i18n="t3_r1">q²D_it / C_D ratio</div><div class="readout-value accent" id="t3-o-rat">--</div><div class="readout-sub" id="t3-o-cd">--</div></div>
+          <div><div class="readout-label" data-i18n="t3_r2">High-Low validity</div><div class="readout-value" id="t3-o-hl">--</div><div class="readout-sub" id="t3-o-hl-s">--</div></div>
+          <div><div class="readout-label" data-i18n="t3_r3">C-V morphology</div><div class="readout-value verm" id="t3-o-morph">--</div><div class="readout-sub" id="t3-o-morph-s">--</div></div>
+          <div><div class="readout-label" data-i18n="t3_r4">QS leakage check</div><div class="readout-value" id="t3-o-qs">--</div><div class="readout-sub" id="t3-o-qs-s">--</div></div>
+        </div>
+        <div class="pair-svg-grid">
+          <div>
+            <div class="svg-title-sm" data-i18n="t3_pa">A. Method Validity Window (E_T − E_V vs. τ)</div>
+            <svg id="t3-svg-a" class="plot-svg" viewBox="0 0 460 320" aria-label="High-Low and Terman method validity window"></svg>
+          </div>
+          <div>
+            <div class="svg-title-sm" data-i18n="t3_pb">B. Hump vs. Stretch-out Phase Map</div>
+            <svg id="t3-svg-b" class="plot-svg" viewBox="0 0 460 320" aria-label="C-V hump versus stretch-out phase map"></svg>
+          </div>
+        </div>
+        <div class="legend-row" id="t3-leg"></div>
+      </div>
+    </div>
+
+    <div class="section-band">
+      <h2 data-i18n="t3_th_h2">Terman, High-Low Berglund &amp; C-V Hump Criteria</h2>
+      <div class="eq">
+        <span class="var">C<sub>it</sub></span>(<span class="var">ω</span>) = <span class="var">q</span>²<span class="var">D<sub>it</sub></span> / [1 + (<span class="var">ωτ</span>)²], &nbsp;&nbsp; <span class="var">C</span><sub>HF</sub> = <span class="var">C</span><sub>ox</sub> ∥ (<span class="var">C<sub>D</sub></span> + <span class="var">C<sub>it</sub></span>(<span class="var">ω</span><sub>HF</sub>))
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="pc_p">Condition</th><th data-i18n="pc_r">Physical Behavior</th><th data-i18n="pc_e">C-V Signature</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1/ω_HF ≪ τ ≪ t_sweep</strong></td><td data-i18n="t3_r1r">HF ignores C_it; DC equilibrates.</td><td data-i18n="t3_r1e">Ideal High-Low &amp; Terman window; peaked D_it creates flat ledge/kink, not upward peak.</td></tr>
+            <tr><td><strong>τ ≪ 1/ω_HF, peaked D_it</strong></td><td data-i18n="t3_r2r">Fast states follow HF AC probe.</td><td data-i18n="t3_r2e">Upward C-V hump when C_it(ω)/C_D ≥ 0.3; High-Low underestimates D_it.</td></tr>
+            <tr><td><strong>τ ≪ 1/ω_HF, flat D_it</strong></td><td data-i18n="t3_r3r">Uniform fast response across gap.</td><td data-i18n="t3_r3e">Smooth upward shift / stretch-out with no localized hump.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bib-list">
+        <li><strong>Terman, L. M. (1962).</strong> An investigation of surface states at a silicon/silicon oxide interface. <em>Solid-State Electron.</em> 5(5), 285–299. <code>10.1016/0038-1101(62)90111-9</code></li>
+        <li><strong>Berglund, C. N. (1966).</strong> Surface states at steam-grown silicon-silicon dioxide interfaces. <em>IEEE Trans. Electron Devices</em> 13(10), 701–705. <code>10.1109/T-ED.1966.15827</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: CHARGE PUMPING ================= -->
+  <section class="tab-panel" id="panel-4" role="tabpanel">
+    <div class="wb-grid">
+      <div class="wb-controls">
+        <div class="control-row">
+          <span class="control-head"><span data-i18n="lbl_diel">Dielectric (WKB slope)</span></span>
+          <div class="segmented full" role="radiogroup">
+            <input type="radio" name="t4-mat" id="t4-si" value="sio2" checked><label for="t4-si">SiO₂ (5.08)</label>
+            <input type="radio" name="t4-mat" id="t4-bi" value="bilayer"><label for="t4-bi">HfO₂/0.8nm IL</label>
+            <input type="radio" name="t4-mat" id="t4-hf" value="hfo2"><label for="t4-hf">HfO₂ (2.25)</label>
+          </div>
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t4-fcp"><span>Pulse freq <span class="var">f</span><sub>CP</sub></span><span class="control-val" id="t4-val-fcp">100 kHz</span></label>
+          <input type="range" id="t4-fcp" min="3" max="6.7" step="0.1" value="5">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t4-tr"><span>Rise time <span class="var">t<sub>r</sub></span> (holes)</span><span class="control-val" id="t4-val-tr">100 ns</span></label>
+          <input type="range" id="t4-tr" min="-8" max="-5" step="0.2" value="-7">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t4-tf"><span>Fall time <span class="var">t<sub>f</sub></span> (electrons)</span><span class="control-val" id="t4-val-tf">100 ns</span></label>
+          <input type="range" id="t4-tf" min="-8" max="-5" step="0.2" value="-7">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t4-dvg"><span>Pulse amp Δ<span class="var">V<sub>G</sub></span></span><span class="control-val" id="t4-val-dvg">2.5 V</span></label>
+          <input type="range" id="t4-dvg" min="1.0" max="5.0" step="0.1" value="2.5">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t4-vtf"><span>|<span class="var">V</span><sub>th</sub> − <span class="var">V</span><sub>FB</sub>|</span><span class="control-val" id="t4-val-vtf">0.9 V</span></label>
+          <input type="range" id="t4-vtf" min="0.4" max="1.5" step="0.1" value="0.9">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t4-T"><span><span class="var">T</span></span><span class="control-val" id="t4-val-T">300 K</span></label>
+          <input type="range" id="t4-T" min="200" max="450" step="5" value="300">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t4-sig"><span>log₁₀(<span class="var">σ<sub>n,p</sub></span>/cm²)</span><span class="control-val" id="t4-val-sig">−15.0</span></label>
+          <input type="range" id="t4-sig" min="-17" max="-14" step="0.25" value="-15">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t4-eb"><span>NMP barrier <span class="var">E<sub>B</sub></span></span><span class="control-val" id="t4-val-eb">0.00 eV</span></label>
+          <input type="range" id="t4-eb" min="0" max="0.60" step="0.02" value="0">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t4-dit"><span>log₁₀(<span class="var">D<sub>it</sub></span>)</span><span class="control-val" id="t4-val-dit">11.0</span></label>
+          <input type="range" id="t4-dit" min="9" max="13" step="0.25" value="11">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t4-L"><span>Channel length <span class="var">L</span></span><span class="control-val" id="t4-val-L">1.0 µm</span></label>
+          <input type="range" id="t4-L" min="-1" max="1.3" step="0.1" value="0">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t4-jg"><span>Leakage log₁₀(<span class="var">J<sub>G</sub></span>/A·cm⁻²)</span><span class="control-val" id="t4-val-jg">−6.0</span></label>
+          <input type="range" id="t4-jg" min="-8" max="-1" step="0.5" value="-6">
+        </div>
+      </div>
+
+      <div class="wb-stage">
+        <div class="readout-strip">
+          <div><div class="readout-label" data-i18n="t4_r1">Energy window ΔE_CP</div><div class="readout-value accent" id="t4-o-ew">--</div><div class="readout-sub" id="t4-o-ew-s">--</div></div>
+          <div><div class="readout-label" data-i18n="t4_r2">Capture depth x_max</div><div class="readout-value" id="t4-o-xd">--</div><div class="readout-sub" id="t4-o-xd-s">--</div></div>
+          <div><div class="readout-label" data-i18n="t4_r3">Est. I_CP / (W·L)</div><div class="readout-value" id="t4-o-icp">--</div><div class="readout-sub" id="t4-o-icp-s">A/cm²</div></div>
+          <div><div class="readout-label" data-i18n="t4_r4">Artifact audit</div><div class="readout-value" id="t4-o-art">--</div><div class="readout-sub" id="t4-o-art-s">--</div></div>
+        </div>
+        <svg id="t4-svg" class="plot-svg" viewBox="0 0 680 320" aria-label="Charge pumping visibility box"></svg>
+        <div class="legend-row" id="t4-leg"></div>
+      </div>
+    </div>
+
+    <div class="section-band">
+      <h2 data-i18n="t4_th_h2">Groeseneken Charge Pumping Model &amp; Limits</h2>
+      <div class="eq">
+        <span class="var">E</span><sub>em,h</sub> = <span class="var">k<sub>B</sub>T</span> ln(<span class="var">v</span><sub>th</sub><span class="var">σ<sub>p</sub>N<sub>V</sub>α<sub>V</sub>t<sub>r</sub></span>), &nbsp;&nbsp; <span class="var">E</span><sub>em,e</sub> = <span class="var">E<sub>g</sub></span> − <span class="var">k<sub>B</sub>T</span> ln(<span class="var">v</span><sub>th</sub><span class="var">σ<sub>n</sub>N<sub>C</sub>α<sub>V</sub>t<sub>f</sub></span>), &nbsp;&nbsp; <span class="var">I</span><sub>CP</sub> = <span class="var">qf</span><sub>CP</sub><span class="var">WL</span><span class="var">D<sub>it</sub></span>Δ<span class="var">E</span><sub>CP</sub>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="pc_p">Parameter</th><th data-i18n="pc_r">Physical Role</th><th data-i18n="pc_e">Impact on (E_T − E_V, x_int) Box</th></tr></thead>
+          <tbody>
+            <tr><td><strong>t_r, t_f</strong></td><td data-i18n="t4_p1r">Pulse rise and fall times.</td><td data-i18n="t4_p1e">Shortening t_r / t_f expands the energy window toward band edges; lengthening narrows it.</td></tr>
+            <tr><td><strong>f_CP</strong></td><td data-i18n="t4_p2r">Pulse repetition frequency.</td><td data-i18n="t4_p2e">Controls plateau dwell time and lowers/raises the upper tunneling capture ceiling x_max.</td></tr>
+            <tr><td><strong>L, J_G</strong></td><td data-i18n="t4_p3r">Channel length and gate leakage.</td><td data-i18n="t4_p3e">Long L introduces geometric current if transit time exceeds min(t_r, t_f); thin-oxide J_G masks I_CP.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bib-list">
+        <li><strong>Groeseneken, G. et al. (1984).</strong> A reliable approach to charge-pumping measurements in MOS transistors. <em>IEEE Trans. Electron Devices</em> 31(1), 42–53. <code>10.1109/T-ED.1984.21472</code></li>
+        <li><strong>Paulsen, R. E., &amp; White, M. H. (1994).</strong> Theory and application of charge pumping for the characterization of Si-SiO₂ interface and near-interface oxide traps. <em>IEEE Trans. Electron Devices</em> 41(7), 1213–1216. <code>10.1109/16.293349</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= TAB 5: NMP KINETICS LAB (CONSOLIDATED) ================= -->
+  <section class="tab-panel" id="panel-5" role="tabpanel">
+    <div class="wb-grid">
+      <div class="wb-controls">
+        <div class="control-row">
+          <span class="control-head"><span data-i18n="t5_lbl_mat">Electron tunneling model (zero-field WKB)</span></span>
+          <div class="segmented full" role="radiogroup">
+            <input type="radio" name="t5-mat" id="t5-si" value="sio2" checked><label for="t5-si">SiO₂ (5.08)</label>
+            <input type="radio" name="t5-mat" id="t5-bi" value="bilayer"><label for="t5-bi">HfO₂/0.8nm IL</label>
+            <input type="radio" name="t5-mat" id="t5-hf" value="hfo2"><label for="t5-hf">HfO₂ (2.25)</label>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-head"><span data-i18n="t5_lbl_win">DC / transient freeze threshold</span></span>
+          <div class="segmented full" role="radiogroup">
+            <input type="radio" name="t5-win" id="t5-std" value="std" checked><label for="t5-std" data-i18n="t5_win_std">Standard (−0.66/+1.5)</label>
+            <input type="radio" name="t5-win" id="t5-hi" value="hi"><label for="t5-hi" data-i18n="t5_win_hi">High-sensitivity (−0.66/+2.5)</label>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-head"><span data-i18n="t5_lbl_fac">AC probe frequency f (1/ω)</span></span>
+          <div class="segmented full" role="radiogroup">
+            <input type="radio" name="t5-fac" id="t5-foff" value="0"><label for="t5-foff" data-i18n="t5_fac_off">Off</label>
+            <input type="radio" name="t5-fac" id="t5-f1k" value="1e3"><label for="t5-f1k">1 kHz</label>
+            <input type="radio" name="t5-fac" id="t5-f100k" value="1e5" checked><label for="t5-f100k">100 kHz</label>
+            <input type="radio" name="t5-fac" id="t5-f1m" value="1e6"><label for="t5-f1m">1 MHz</label>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-head"><span data-i18n="t5_lbl_thm">Thermal model</span></span>
+          <div class="segmented full" role="radiogroup">
+            <input type="radio" name="t5-thm" id="t5-cl" value="classical" checked><label for="t5-cl">Classical (T_eff = T)</label>
+            <input type="radio" name="t5-thm" id="t5-q" value="quantum"><label for="t5-q">Quantum (T_q = 150 K)</label>
+          </div>
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t5-T"><span>Temperature <span class="var">T</span></span><span class="control-val" id="t5-val-T">300 K</span></label>
+          <input type="range" id="t5-T" min="77" max="673" step="1" value="300">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t5-EB"><span>Thermal barrier <span class="var">E<sub>B</sub></span></span><span class="control-val" id="t5-val-EB">0.80 eV</span></label>
+          <input type="range" id="t5-EB" min="0.10" max="1.60" step="0.02" value="0.80">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t5-x"><span>Distance from Si <span class="var">x</span><sub>int</sub></span><span class="control-val" id="t5-val-x">1.00 nm</span></label>
+          <input type="range" id="t5-x" min="0.00" max="3.00" step="0.05" value="1.00">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t5-tm"><span>DC sweep <span class="var">t</span><sub>sweep</sub></span><span class="control-val" id="t5-val-tm">1.0 s (10⁰)</span></label>
+          <input type="range" id="t5-tm" min="-6" max="7" step="0.25" value="0">
+        </div>
+        <div class="control-row">
+          <label class="control-head" for="t5-t0"><span>Prefactor <span class="var">τ</span><sub>0</sub></span><span class="control-val" id="t5-val-t0">1.0×10⁻¹³ s (10⁻¹³)</span></label>
+          <input type="range" id="t5-t0" min="-13" max="-8" step="0.5" value="-13">
+        </div>
+        <p class="wb-caveat" data-i18n="t5_cav">Quantum T_q = 150 K represents a single soft phonon (~25.9 meV) converging as T⁻³; high-frequency Si-O (~754 K) and Si-H/O-H (&gt;1400 K) modes retain quantum effects at 300 K.</p>
+      </div>
+
+      <div class="wb-stage">
+        <div class="readout-strip">
+          <div><div class="readout-label">τ</div><div class="readout-value accent" id="t5-o-tau">--</div></div>
+          <div><div class="readout-label">log₁₀(τ / t_sweep)</div><div class="readout-value" id="t5-o-dk">--</div></div>
+          <div><div class="readout-label">ωτ (at f)</div><div class="readout-value" id="t5-o-wt">--</div></div>
+          <div><div class="readout-label" data-i18n="t5_r4">Regime</div><div class="readout-value accent" id="t5-o-reg">--</div></div>
+        </div>
+        <svg id="t5-svg" class="plot-svg" viewBox="0 0 680 315" aria-label="NMP and WKB kinetic freezing map"></svg>
+        <div class="legend-row" id="t5-leg"></div>
+        <div class="cv-diag-strip">
+          <div><div class="cv-diag-title" data-i18n="t5_dh">C-V Hysteresis</div><div class="cv-diag-val" id="t5-dh">--</div><div class="cv-diag-sub" id="t5-dh-s">--</div></div>
+          <div><div class="cv-diag-title" data-i18n="t5_ds">DC Stretch-out</div><div class="cv-diag-val" id="t5-ds">--</div><div class="cv-diag-sub" id="t5-ds-s">--</div></div>
+          <div><div class="cv-diag-title" data-i18n="t5_dg">Conductance Gₚ/ω</div><div class="cv-diag-val" id="t5-dg">--</div><div class="cv-diag-sub" id="t5-dg-s">--</div></div>
+          <div><div class="cv-diag-title" data-i18n="t5_du">AC C_it(ω) &amp; Hump</div><div class="cv-diag-val" id="t5-du">--</div><div class="cv-diag-sub" id="t5-du-s">--</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="paired-grid">
+      <div>
+        <div class="svg-title-sm" data-i18n="t5_cc_t">Interactive 2-State Harmonic NMP Configuration Coordinate</div>
+        <svg id="t5-svg-cc" class="plot-svg" viewBox="0 0 460 320" aria-label="2-State harmonic NMP diagram"></svg>
+        <div class="cc-controls">
+          <div class="control-row">
+            <label class="control-head" for="t5-erel"><span><span class="var">E</span><sub>rel</sub></span><span class="control-val" id="t5-val-erel">1.20 eV</span></label>
+            <input type="range" id="t5-erel" min="0.40" max="2.00" step="0.05" value="1.20">
+          </div>
+          <div class="control-row">
+            <label class="control-head" for="t5-de"><span>Δ<span class="var">E</span></span><span class="control-val" id="t5-val-de">+0.50 eV</span></label>
+            <input type="range" id="t5-de" min="-0.40" max="0.90" step="0.02" value="0.50">
+          </div>
+          <div class="cc-footer">
+            <div class="cc-stats">
+              <span>E_B(1→2): <strong id="t5-eb12">0.60 eV</strong></span>
+              <span>E_B(2→1): <strong id="t5-eb21">0.10 eV</strong></span>
+              <span>E_opt^abs: <strong id="t5-eopt">1.70 eV</strong></span>
+            </div>
+            <button type="button" class="primary-btn" id="t5-apply-eb" data-i18n="t5_apply">Apply E_B(1→2)</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="svg-title-sm" data-i18n="t5_s4_t">Grasser 4-State NMP Structural Relaxation Cycle</div>
+        <svg id="t5-svg-s4" class="plot-svg" viewBox="0 0 460 320" aria-label="4-State NMP structural relaxation cycle"></svg>
+        <p class="wb-caveat" style="border-top:none; padding-top:8px;" data-i18n="t5_s4_cap">Horizontal Δq = 0 relaxations scale with phonon limit (τ₀ ~ 10⁻¹³ s); vertical ±e exchange scales with τ₀,c = (n_s·v_th·σ₀)⁻¹. High 2 → 2′ barriers lock trapped charge into quasi-fixed Q_f.</p>
+      </div>
+    </div>
+
+    <div class="section-band">
+      <h2 data-i18n="t5_th_h2">Classical Arrhenius Scaling &amp; Key References</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th><span class="var">E<sub>B</sub></span> (eV)</th><th class="num">300 K</th><th class="num">400 K</th><th class="num">673 K</th><th class="num">1073 K</th><th data-i18n="t5_ac6">300 K Behavior</th></tr></thead>
+          <tbody>
+            <tr><td>0.2</td><td class="num">2.3×10⁻¹⁰ s</td><td class="num">3.3×10⁻¹¹ s</td><td class="num">3.2×10⁻¹² s</td><td class="num">8.7×10⁻¹³ s</td><td>Fast (&gt;1 MHz)</td></tr>
+            <tr><td>0.5</td><td class="num">2.5×10⁻⁵ s</td><td class="num">2.0×10⁻⁷ s</td><td class="num">5.6×10⁻¹⁰ s</td><td class="num">2.2×10⁻¹¹ s</td><td>C-V / Gₚ/ω / CP</td></tr>
+            <tr><td>0.8</td><td class="num">2.8 s</td><td class="num">1.2×10⁻³ s</td><td class="num">9.8×10⁻⁸ s</td><td class="num">5.7×10⁻¹⁰ s</td><td>BTI / RTN / hysteresis</td></tr>
+            <tr><td>1.0</td><td class="num">6.3×10³ s</td><td class="num">0.40 s</td><td class="num">3.1×10⁻⁶ s</td><td class="num">5.0×10⁻⁹ s</td><td>Quasi-fixed at 300 K</td></tr>
+            <tr><td>1.2</td><td class="num">1.4×10⁷ s</td><td class="num">1.3×10² s</td><td class="num">9.7×10⁻⁵ s</td><td class="num">4.3×10⁻⁸ s</td><td>Frozen readout</td></tr>
+            <tr><td>1.5</td><td class="num">1.6×10¹² s</td><td class="num">7.9×10⁵ s</td><td class="num">1.7×10⁻² s</td><td class="num">1.1×10⁻⁶ s</td><td>Anneal equilibration</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="bib-list">
+        <li><strong>Heiman, F. P., &amp; Warfield, G. (1965).</strong> <em>IEEE Trans. Electron Devices</em> 12(4), 167–178. <code>10.1109/T-ED.1965.15475</code></li>
+        <li><strong>Henry, C. H., &amp; Lang, D. V. (1977).</strong> <em>Phys. Rev. B</em> 15, 989. <code>10.1103/PhysRevB.15.989</code></li>
+        <li><strong>Grasser, T. (2012).</strong> <em>Microelectron. Reliab.</em> 52, 39–70. <code>10.1016/j.microrel.2011.09.002</code></li>
+        <li><strong>Alkauskas, A., Yan, Q., &amp; Van de Walle, C. G. (2014).</strong> <em>Phys. Rev. B</em> 90, 075202. <code>10.1103/PhysRevB.90.075202</code></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  <span data-i18n="footer_l">MOS Metrology Visibility Lab. Standalone offline analytical suite.</span>
+  <span data-i18n="footer_r">BTI/TDDS/RTN CET Map is maintained separately for evaluation.</span>
+</footer>
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const kB = 8.617333262e-5; // eV/K
+  const eps0 = 8.854187817e-14; // F/cm
+  const qEl = 1.602176634e-19; // C
+  const SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻", "+": "⁺", ".": "·" };
+  const toSup = s => String(s).split("").map(c => SUP[c] || c).join("");
+  const halo = { "paint-order": "stroke", stroke: "#FFFFFF", "stroke-width": 4, "stroke-linejoin": "round" };
+
+  function mk(tag, attrs, parent) {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+  function fmtExp(val) {
+    const r = Math.round(val * 100) / 100;
+    const s = Math.abs(r - Math.round(r)) < 1e-6 ? String(Math.round(r)) : (Math.abs(r * 10 - Math.round(r * 10)) < 1e-6 ? r.toFixed(1) : r.toFixed(2));
+    return `10${toSup(s)}`;
+  }
+  function fmtFreq(f) {
+    if (f >= 1e6) return `${(f / 1e6).toFixed(1)} MHz`;
+    if (f >= 1e3) return `${(f / 1e3).toFixed(f >= 1e4 ? 0 : 1)} kHz`;
+    return `${f.toFixed(f >= 10 ? 0 : 1)} Hz`;
+  }
+  function fmtTime(sec) {
+    if (!Number.isFinite(sec) || sec > 1e30) return `>10${toSup("30")} s`;
+    if (sec >= 0.1 && sec < 1000) return `${sec >= 10 ? sec.toFixed(0) : sec.toFixed(1)} s`;
+    if (sec >= 1e-3 && sec < 0.1) return `${(sec * 1e3).toFixed(0)} ms`;
+    if (sec >= 1e-6 && sec < 1e-3) return `${(sec * 1e6).toFixed(0)} µs`;
+    if (sec >= 1e-9 && sec < 1e-6) return `${(sec * 1e9).toFixed(0)} ns`;
+    const e = Math.floor(Math.log10(sec));
+    const m = sec / Math.pow(10, e);
+    return `${m.toFixed(1)}×10${toSup(String(e))} s`;
+  }
+  function fmtDimless(x) {
+    if (!Number.isFinite(x) || x > 1e30) return `>10${toSup("30")}`;
+    if (x === 0) return "0";
+    if (x >= 0.01 && x < 100) return x >= 10 ? x.toFixed(1) : x.toFixed(2);
+    const e = Math.floor(Math.log10(x));
+    return `${(x / Math.pow(10, e)).toFixed(1)}×10${toSup(String(e))}`;
+  }
+  function fmtPct(p) {
+    if (p < 0.01) return `${(p * 100).toFixed(2)}%`;
+    if (p < 0.999) return `${(p * 100).toFixed(1)}%`;
+    return `${(p * 100).toFixed(2)}%`;
+  }
+
+  // Shared Si physics (Green 1990)
+  function siProps(T) {
+    const Eg = 1.170 - (4.73e-4 * T * T) / (T + 636);
+    const Nc = 2.86e19 * Math.pow(T / 300, 1.5);
+    const Nv = 3.10e19 * Math.pow(T / 300, 1.5);
+    const vth = 1e7 * Math.sqrt(T / 300);
+    const ni = Math.sqrt(Nc * Nv) * Math.exp(-Eg / (2 * kB * T));
+    const Ei = Eg / 2 + 0.5 * kB * T * Math.log(Nv / Nc);
+    return { Eg, Nc, Nv, vth, ni, Ei };
+  }
+
+  // Shared WKB electron tunneling attenuation (dec/nm)
+  function wkbDec(mat, x) {
+    const sSi = 5.08, sHf = 2.25, tIL = 0.8;
+    if (mat === "sio2") return sSi * x;
+    if (mat === "hfo2") return sHf * x;
+    return x <= tIL ? sSi * x : (sSi * tIL + sHf * (x - tIL));
+  }
+  function xFromDec(mat, d) {
+    if (d <= 0) return 0;
+    const sSi = 5.08, sHf = 2.25, tIL = 0.8;
+    if (mat === "sio2") return d / sSi;
+    if (mat === "hfo2") return d / sHf;
+    const dIL = sSi * tIL;
+    return d <= dIL ? d / sSi : (tIL + (d - dIL) / sHf);
+  }
+
+  // Concise Bilingual Dictionary (EN default, ZH Traditional)
+  const I18N = {
+    en: {
+      page_title: "MOS Metrology Visibility Lab",
+      brand: "MOS Metrology Visibility Lab",
+      nav_course: "Full Course",
+      h1: "MOS Defect Metrology Visibility Maps",
+      subtitle: "Native physical coordinate systems for Conductance, C-V Hysteresis, Stretch-out & Hump, Charge Pumping, and NMP Kinetic Freezing.",
+      tab1: "1. Conductance (Gₚ/ω)", tab2: "2. C-V Hysteresis", tab3: "3. C-V Hump & Stretch-out", tab4: "4. Charge Pumping", tab5: "5. NMP Kinetics Lab",
+      lbl_sub: "Substrate type", lbl_diel: "Dielectric (WKB slope)",
+      pc_p: "Parameter", pc_r: "Physical Role", pc_e: "Impact on Visibility",
+      t1_cav: "Uses electron WKB decay slope as baseline; real hole barriers in p-Si differ. Weak-coupling assumes q²D_it < C_ox.",
+      t1_r1: "Interface energy window", t1_r2: "Max border depth", t1_r3: "Peak factor f_D(σ_s)", t1_r4: "Parasitic audit",
+      t1_th_h2: "Conductance Method Model, Parameters & Limits",
+      t1_p1r: "AC conductance frequency sweep range.", t1_p1e: "Sets the diagonal fast (edge near band) and slow (upper boundary) cuts of the visibility parallelogram.",
+      t1_p2r: "Majority-carrier half-gap and lattice temperature.", t1_p2e: "Midgap E_i blocks minority-carrier half-gap due to weak-inversion generation/recombination; raising T shifts the window toward midgap.",
+      t1_p3r: "Surface potential fluctuation, trap density, and gate leakage.", t1_p3e: "σ_s broadens and lowers peak factor f_D; q²D_it > C_ox violates weak-coupling; high J_G swamps G_p/ω at f_min.",
+      t2_cav: "Shows first-order electrostatic wedge (0.1 eV/nm per MV/cm) and trapezoidal WKB thinning. Opposite-sign hysteresis can indicate mobile ions (+Q_m) rather than charge trapping.",
+      t2_r1: "Active border shell", t2_r2: "Effective t_eff", t2_r3: "Mid-shell weight", t2_r4: "Est. ΔV_FB,hys",
+      t2_th_h2: "C-V Hysteresis Electrostatic Wedge & Border-Trap Shell",
+      t2_p1r: "Oxide electric-field sweep span.", t2_p1e: "Opens the electrostatic wedge; states outside never cross E_F and produce zero hysteresis regardless of τ.",
+      t2_p2r: "Voltage ramp rate, turnaround hold, and NMP barrier.", t2_p2e: "Controls t_eff = ΔV_G/r + t_hold and shifts the finite-thickness border-trap shell [x_min, x_max].",
+      t2_p3r: "Oxide thickness and volumetric border-trap density.", t2_p3e: "Charges near the gate lose electrostatic leverage via (1 − x/t_ox).",
+      t3_shape: "D_it(E) spectral shape", t3_pk: "Peaked Gaussian", t3_fl: "Flat uniform", t3_fhf: "HF probe frequency f_HF",
+      t3_cav: "High-Low Berglund extraction assumes zero C_it at f_HF and full equilibrium at f_LF. Fast peaked D_it(E) produces an upward hump, not smooth stretch-out.",
+      t3_r1: "q²D_it / C_D ratio", t3_r2: "High-Low validity", t3_r3: "C-V morphology", t3_r4: "QS leakage check",
+      t3_pa: "A. Method Validity Window (E_T − E_V vs. τ)", t3_pb: "B. Hump vs. Stretch-out Phase Map",
+      t3_th_h2: "Terman, High-Low Berglund & C-V Hump Criteria",
+      t3_r1r: "HF ignores C_it; DC equilibrates.", t3_r1e: "Ideal High-Low & Terman window; peaked D_it creates flat ledge/kink, not upward peak.",
+      t3_r2r: "Fast states follow HF AC probe.", t3_r2e: "Upward C-V hump when C_it(ω)/C_D ≥ 0.3; High-Low underestimates D_it.",
+      t3_r3r: "Uniform fast response across gap.", t3_r3e: "Smooth upward shift / stretch-out with no localized hump.",
+      t4_r1: "Energy window ΔE_CP", t4_r2: "Capture depth x_max", t4_r3: "Est. I_CP / (W·L)", t4_r4: "Artifact audit",
+      t4_th_h2: "Groeseneken Charge Pumping Model & Limits",
+      t4_p1r: "Pulse rise and fall times.", t4_p1e: "Shortening t_r / t_f expands the energy window toward band edges; lengthening narrows it.",
+      t4_p2r: "Pulse repetition frequency.", t4_p2e: "Controls plateau dwell time and lowers/raises the upper tunneling capture ceiling x_max.",
+      t4_p3r: "Channel length and gate leakage.", t4_p3e: "Long L introduces geometric current if transit time exceeds min(t_r, t_f); thin-oxide J_G masks I_CP.",
+      t5_lbl_mat: "Electron tunneling model (zero-field WKB)", t5_lbl_win: "DC / transient freeze threshold",
+      t5_win_std: "Standard (−0.66/+1.5)", t5_win_hi: "High-sensitivity (−0.66/+2.5)",
+      t5_lbl_fac: "AC probe frequency f (1/ω)", t5_fac_off: "Off", t5_lbl_thm: "Thermal model",
+      t5_cav: "Quantum T_q = 150 K represents a single soft phonon (~25.9 meV) converging as T⁻³; high-frequency Si-O (~754 K) and Si-H/O-H (>1400 K) modes retain quantum effects at 300 K.",
+      t5_r4: "Regime", t5_dh: "C-V Hysteresis", t5_ds: "DC Stretch-out", t5_dg: "Conductance Gₚ/ω", t5_du: "AC C_it(ω) & Hump",
+      t5_cc_t: "Interactive 2-State Harmonic NMP Configuration Coordinate", t5_apply: "Apply E_B(1→2)",
+      t5_s4_t: "Grasser 4-State NMP Structural Relaxation Cycle",
+      t5_s4_cap: "Horizontal Δq = 0 relaxations scale with phonon limit (τ₀ ~ 10⁻¹³ s); vertical ±e exchange scales with τ₀,c = (n_s·v_th·σ₀)⁻¹. High 2 → 2′ barriers lock trapped charge into quasi-fixed Q_f.",
+      t5_th_h2: "Classical Arrhenius Scaling & Key References", t5_ac6: "300 K Behavior",
+      footer_l: "MOS Metrology Visibility Lab. Standalone offline analytical suite.",
+      footer_r: "BTI/TDDS/RTN CET Map is maintained separately for evaluation."
+    },
+    zh: {
+      page_title: "MOS 電性表徵可視窗實驗室",
+      brand: "MOS 電性表徵可視窗實驗室",
+      nav_course: "完整教材",
+      h1: "MOS 缺陷電性表徵可視窗圖譜",
+      subtitle: "依各手法原始物理模型建構原生座標系：電導法、C-V 遲滯、Stretch-out 與 Hump、Charge Pumping 及 NMP 動力學凍結。",
+      tab1: "1. 電導法 (Gₚ/ω)", tab2: "2. C-V 遲滯", tab3: "3. Hump 與 Stretch-out", tab4: "4. Charge Pumping", tab5: "5. NMP 動力學實驗室",
+      lbl_sub: "基板摻雜型別", lbl_diel: "介電層（WKB 衰減斜率）",
+      pc_p: "參數", pc_r: "物理作用", pc_e: "對可視窗之影響",
+      t1_cav: "預設採用電子 WKB 衰減斜率；實際 p-Si 電洞位障不同。弱耦合假設 q²D_it < C_ox。",
+      t1_r1: "介面能窗", t1_r2: "最大邊界陷阱深度", t1_r3: "峰值係數 f_D(σ_s)", t1_r4: "寄生遮蔽稽核",
+      t1_th_h2: "電導法模型、參數與失效邊界",
+      t1_p1r: "交流電導頻率掃描範圍。", t1_p1e: "界定平行四邊形可視窗之快側（f_max）與慢側／上界（f_min）斜截線。",
+      t1_p2r: "多數載子半能隙與溫度。", t1_p2e: "中隙 E_i 以上受弱反轉少數載子響應遮蔽；升溫將能窗推向中隙。",
+      t1_p3r: "表面電位漲落、態密度與漏電。", t1_p3e: "σ_s 展寬並壓低峰值 f_D；q²D_it > C_ox 破壞弱耦合；高 J_G 淹沒低頻電導峰。",
+      t2_cav: "含一階靜電楔形（每 MV/cm 對應 0.1 eV/nm）與梯形 WKB 位障縮減。若遲滯方向相反須懷疑可動離子（+Q_m）。",
+      t2_r1: "活性邊界殼層", t2_r2: "有效時間 t_eff", t2_r3: "殼層中點權重", t2_r4: "估算 ΔV_FB,hys",
+      t2_th_h2: "C-V 遲滯靜電楔形與邊界陷阱殼層",
+      t2_p1r: "氧化層電場掃描範圍。", t2_p1e: "張開靜電楔形；楔形外陷阱全程未跨越 E_F，無論 τ 多快皆零遲滯。",
+      t2_p2r: "掃描速率、轉折停留時間與 NMP 能障。", t2_p2e: "決定 t_eff = ΔV_G/r + t_hold 並平移有限厚度殼層 [x_min, x_max]。",
+      t2_p3r: "氧化層厚度與體陷阱密度。", t2_p3e: "越貼近閘極，靜電槓桿權重 (1 − x/t_ox) 趨近零而不可見。",
+      t3_shape: "D_it(E) 能譜形狀", t3_pk: "尖峰高斯分佈", t3_fl: "均勻平坦分佈", t3_fhf: "高頻量測頻率 f_HF",
+      t3_cav: "High-Low Berglund 假設 f_HF 下 C_it = 0 且 f_LF 下完全平衡。快尖峰 D_it(E) 會產生向上凸峰，而非平滑 stretch-out。",
+      t3_r1: "q²D_it / C_D 比值", t3_r2: "High-Low 有效性", t3_r3: "C-V 曲線形態", t3_r4: "QS 漏電檢核",
+      t3_pa: "A. 手法有效窗（E_T − E_V 對 τ）", t3_pb: "B. Hump 對 Stretch-out 相圖",
+      t3_th_h2: "Terman、High-Low Berglund 與 C-V Hump 判準",
+      t3_r1r: "HF 忽略 C_it；DC 完全平衡。", t3_r1e: "理想 High-Low／Terman 窗；尖峰 D_it 僅產生水平平臺，無凸峰。",
+      t3_r2r: "快態跟隨 HF AC 訊號。", t3_r2e: "C_it(ω)/C_D ≥ 0.3 時出現向上凸峰；High-Low 系統性低估 D_it。",
+      t3_r3r: "全能隙均勻快速響應。", t3_r3e: "平滑上移／stretch-out，無局域凸峰。",
+      t4_r1: "能量視窗 ΔE_CP", t4_r2: "捕獲深度 x_max", t4_r3: "估算 I_CP / (W·L)", t4_r4: "偽影稽核",
+      t4_th_h2: "Groeseneken Charge Pumping 模型與限制",
+      t4_p1r: "脈衝上升與下降時間。", t4_p1e: "縮短 t_r / t_f 使能量窗向能帶邊緣擴張；拉長則向中隙收縮。",
+      t4_p2r: "脈衝重複頻率。", t4_p2e: "決定駐留時間並升降上方穿隧捕獲天花板 x_max。",
+      t4_p3r: "通道長度與閘漏電。", t4_p3e: "長 L 若載子渡越時間大於 min(t_r, t_f) 會產生幾何電流；薄氧化層 J_G 遮蔽 I_CP。",
+      t5_lbl_mat: "導帶電子穿隧模型（零場 WKB）", t5_lbl_win: "直流／時域凍結門檻",
+      t5_win_std: "常規 (−0.66/+1.5)", t5_win_hi: "高靈敏度 (−0.66/+2.5)",
+      t5_lbl_fac: "交流小訊號頻率 f (1/ω)", t5_fac_off: "關閉", t5_lbl_thm: "熱模型",
+      t5_cav: "量子 T_q = 150 K 僅代表單一軟聲子模（~25.9 meV）且高溫以 T⁻³ 收斂；高頻 Si-O（~754 K）與 Si-H/O-H（>1400 K）於 300 K 仍具量子效應。",
+      t5_r4: "區間判定", t5_dh: "C-V 遲滯", t5_ds: "直流 Stretch-out", t5_dg: "電導法 Gₚ/ω", t5_du: "AC C_it(ω) 與 Hump",
+      t5_cc_t: "互動 2-State 諧振 NMP 位形座標勢能面", t5_apply: "套用 E_B(1→2)",
+      t5_s4_t: "Grasser 4-State NMP 結構弛豫迴路",
+      t5_s4_cap: "水平 Δq = 0 弛豫受聲子下界支配（τ₀ ~ 10⁻¹³ s）；垂直 ±e 交換受 τ₀,c = (n_s·v_th·σ₀)⁻¹ 支配。高 2 → 2′ 能障可鎖定為準固定 Q_f。",
+      t5_th_h2: "古典 Arrhenius 基準表與關鍵文獻", t5_ac6: "室溫行為",
+      footer_l: "MOS 電性表徵可視窗實驗室。單檔離線解析套件。",
+      footer_r: "BTI/TDDS/RTN CET 圖維持獨立檔案供評估。"
+    }
+  };
+
+  let lang = "en";
+  let activeTab = "1";
+  try {
+    const qp = new URLSearchParams(window.location.search);
+    if (qp.get("lang") === "zh") lang = "zh";
+    if (["1", "2", "3", "4", "5"].includes(qp.get("tab"))) activeTab = qp.get("tab");
+  } catch (_) {}
+
+  /* =========================================================
+     TAB 1: Conductance Method (G_p / omega)
+     ========================================================= */
+  function updateT1() {
+    const sub = document.querySelector('input[name="t1-sub"]:checked').value;
+    const mat = document.querySelector('input[name="t1-mat"]:checked').value;
+    const fmin = Math.pow(10, parseFloat(document.getElementById("t1-fmin").value));
+    const fmax = Math.pow(10, Math.max(parseFloat(document.getElementById("t1-fmin").value) + 0.5, parseFloat(document.getElementById("t1-fmax").value)));
+    const T = parseFloat(document.getElementById("t1-T").value);
+    const logSig = parseFloat(document.getElementById("t1-sig").value);
+    const EB = parseFloat(document.getElementById("t1-eb").value);
+    const ss = parseFloat(document.getElementById("t1-ss").value);
+    const dit = Math.pow(10, parseFloat(document.getElementById("t1-dit").value));
+    const eot = parseFloat(document.getElementById("t1-eot").value);
+    const jg = Math.pow(10, parseFloat(document.getElementById("t1-jg").value));
+
+    document.getElementById("t1-val-fmin").textContent = fmtFreq(fmin);
+    document.getElementById("t1-val-fmax").textContent = fmtFreq(fmax);
+    document.getElementById("t1-val-T").textContent = `${T.toFixed(0)} K`;
+    document.getElementById("t1-val-sig").textContent = `${logSig >= 0 ? "+" : "−"}${Math.abs(logSig).toFixed(2)}`;
+    document.getElementById("t1-val-eb").textContent = `${EB.toFixed(2)} eV`;
+    document.getElementById("t1-val-ss").textContent = `${ss.toFixed(2)} kT/q`;
+    document.getElementById("t1-val-dit").textContent = parseFloat(document.getElementById("t1-dit").value).toFixed(2);
+    document.getElementById("t1-val-eot").textContent = `${eot.toFixed(1)} nm`;
+    document.getElementById("t1-val-jg").textContent = `−${Math.abs(parseFloat(document.getElementById("t1-jg").value)).toFixed(1)}`;
+
+    const { Eg, Nc, Nv, vth, Ei } = siProps(T);
+    const Nmaj = sub === "p" ? Nv : Nc;
+    const decE = kB * T * Math.LN10;
+    const logTau0 = -Math.log10(Math.pow(10, logSig) * vth * Nmaj);
+    const logTauFast = Math.log10(1.98 / (2 * Math.PI * fmax));
+    const logTauSlow = Math.log10(1.98 / (2 * Math.PI * fmin));
+
+    // Majority energy distance from band edge for a given logTau and depth x
+    const dEAt = (logTau, x) => (logTau - logTau0 - wkbDec(mat, x)) * decE - EB;
+    const etAt = (logTau, x) => sub === "p" ? dEAt(logTau, x) : (Eg - dEAt(logTau, x));
+
+    // Interface window & max depth on majority side
+    const e1_0 = Math.max(0, Math.min(Ei, etAt(logTauFast, 0)));
+    const e2_0 = Math.max(0, Math.min(Ei, etAt(logTauSlow, 0)));
+    const loE = sub === "p" ? Math.max(0, Math.min(Ei, etAt(logTauFast, 0))) : Math.max(Ei, Math.min(Eg, etAt(logTauSlow, 0)));
+    const hiE = sub === "p" ? Math.max(0, Math.min(Ei, etAt(logTauSlow, 0))) : Math.max(Ei, Math.min(Eg, etAt(logTauFast, 0)));
+    const spanE = Math.max(0, hiE - loE);
+    const dMax = logTauSlow - logTau0 - EB / decE;
+    const xMax = Math.max(0, Math.min(2.5, xFromDec(mat, dMax)));
+
+    const fD = 0.402 / Math.sqrt(1 + 0.45 * ss * ss);
+    const Cox = (3.9 * eps0) / (eot * 1e-7);
+    const q2Dit = qEl * dit;
+    const weakRatio = q2Dit / Cox;
+    const GpPeak = 2 * Math.PI * fmin * qEl * dit * fD; // S/cm^2
+    const GpLeak = jg / 0.5; // approximate differential conductance at 0.5 V
+
+    document.getElementById("t1-o-ew").textContent = `${loE.toFixed(2)}–${hiE.toFixed(2)} eV`;
+    document.getElementById("t1-o-ew-s").textContent = `ΔE = ${spanE.toFixed(2)} eV`;
+    document.getElementById("t1-o-xd").textContent = `${xMax.toFixed(2)} nm`;
+    document.getElementById("t1-o-xd-s").textContent = mat === "bilayer" ? "t_IL = 0.8 nm" : (mat === "sio2" ? "SiO₂ 5.08" : "HfO₂ 2.25");
+    document.getElementById("t1-o-fd").textContent = fD.toFixed(3);
+    document.getElementById("t1-o-fd-s").textContent = `q²D_it/C_ox = ${weakRatio.toFixed(2)}`;
+    const parEl = document.getElementById("t1-o-par");
+    const parS = document.getElementById("t1-o-par-s");
+    if (GpLeak > 0.2 * GpPeak) {
+      parEl.textContent = lang === "zh" ? "低頻漏電遮蔽" : "Leakage masked";
+      parEl.className = "readout-value verm";
+      parS.textContent = lang === "zh" ? "J_G 淹沒 f_min 峰" : "J_G swamps f_min";
+    } else if (weakRatio > 1.0) {
+      parEl.textContent = lang === "zh" ? "弱耦合失效" : "Weak-coupling fail";
+      parEl.className = "readout-value verm";
+      parS.textContent = "q²D_it > C_ox";
+    } else {
+      parEl.textContent = lang === "zh" ? "有效窗口" : "Valid extraction";
+      parEl.className = "readout-value accent";
+      parS.textContent = lang === "zh" ? "弱耦合與低漏電" : "Low J_G, valid C_ox";
+    }
+
+    // Draw SVG (x: 0..Eg, y: 0..2.5 nm)
+    const svg = document.getElementById("t1-svg"); svg.innerHTML = "";
+    const L = 58, R = 656, T0 = 24, B = 266, W = R - L, H = B - T0;
+    const xPx = e => L + (e / Eg) * W;
+    const yPx = x => B - (x / 2.5) * H;
+    const defs = mk("defs", {}, svg);
+    mk("rect", { x: L, y: T0, width: W, height: H }, mk("clipPath", { id: "t1-clip" }, defs));
+    const g = mk("g", { "clip-path": "url(#t1-clip)" }, svg);
+
+    // Minority-carrier blind half-gap
+    if (sub === "p") {
+      mk("rect", { x: xPx(Ei), y: T0, width: R - xPx(Ei), height: H, fill: "#FAF2F1" }, g);
+    } else {
+      mk("rect", { x: L, y: T0, width: xPx(Ei) - L, height: H, fill: "#FAF2F1" }, g);
+    }
+    // Visible conductance parallelogram
+    const pPts = [];
+    for (let i = 0; i <= 60; i++) {
+      const xv = (i / 60) * 2.5;
+      const eFast = etAt(logTauFast, xv);
+      const eSlow = etAt(logTauSlow, xv);
+      const lo = sub === "p" ? Math.max(0, Math.min(Ei, eFast)) : Math.max(Ei, Math.min(Eg, eSlow));
+      const hi = sub === "p" ? Math.max(0, Math.min(Ei, eSlow)) : Math.max(Ei, Math.min(Eg, eFast));
+      if (hi - lo > 0.002) pPts.push({ xv, lo, hi });
+    }
+    if (pPts.length > 1) {
+      const poly = pPts.map(p => `${xPx(p.lo).toFixed(1)},${yPx(p.xv).toFixed(1)}`).concat(
+        [...pPts].reverse().map(p => `${xPx(p.hi).toFixed(1)},${yPx(p.xv).toFixed(1)}`)
+      );
+      mk("polygon", { points: poly.join(" "), fill: "#F2F6FA", stroke: "#0F4C81", "stroke-width": 1.8 }, g);
+    }
+    // Grid & IL line
+    for (const yv of [0.5, 1.0, 1.5, 2.0, 2.5]) mk("line", { x1: L, y1: yPx(yv), x2: R, y2: yPx(yv), stroke: "#ECEFF2", "stroke-width": 1 }, g);
+    if (mat === "bilayer") {
+      mk("line", { x1: L, y1: yPx(0.8), x2: R, y2: yPx(0.8), stroke: "#8C98A4", "stroke-width": 1, "stroke-dasharray": "3,3" }, g);
+      mk("text", { x: R - 6, y: yPx(0.8) - 5, "text-anchor": "end", fill: "#575B5F", "font-size": 10.5, ...halo }, svg).textContent = "t_IL = 0.8 nm";
+    }
+    // f_min and f_max diagonal lines
+    const fLine = (lt, col, dash) => {
+      const pts = [];
+      for (let i = 0; i <= 80; i++) {
+        const xv = (i / 80) * 2.5;
+        const ev = etAt(lt, xv);
+        if (ev >= 0 && ev <= Eg) pts.push(`${xPx(ev).toFixed(1)},${yPx(xv).toFixed(1)}`);
+      }
+      if (pts.length > 1) mk("polyline", { fill: "none", stroke: col, "stroke-width": 1.6, "stroke-dasharray": dash, points: pts.join(" ") }, g);
+    };
+    fLine(logTauFast, "#2C3136", "4,3");
+    fLine(logTauSlow, "#0F4C81", "");
+    mk("line", { x1: xPx(Ei), y1: T0, x2: xPx(Ei), y2: B, stroke: "#B83A2D", "stroke-width": 1.4, "stroke-dasharray": "5,3" }, g);
+
+    // Labels
+    mk("text", { x: sub === "p" ? (xPx(Ei) + R) / 2 : (L + xPx(Ei)) / 2, y: T0 + 26, "text-anchor": "middle", fill: "#B83A2D", "font-size": 11, "font-weight": 600, ...halo }, svg).textContent = lang === "zh" ? "弱反轉／少數載子遮蔽" : "Minority-carrier masked";
+    mk("text", { x: xPx(Ei) + (sub === "p" ? -6 : 6), y: B - 8, "text-anchor": sub === "p" ? "end" : "start", fill: "#B83A2D", "font-size": 10.5, "font-weight": 600, ...halo }, svg).textContent = `E_i = ${Ei.toFixed(2)} eV`;
+    if (pPts.length > 4) {
+      const mid = pPts[Math.floor(pPts.length * 0.45)];
+      mk("text", { x: xPx((mid.lo + mid.hi) / 2), y: yPx(mid.xv), "text-anchor": "middle", fill: "#0F4C81", "font-size": 11, "font-weight": 700, ...halo }, svg).textContent = lang === "zh" ? "可視電導峰窗" : "Visible Gₚ/ω";
+    }
+    // Axes
+    mk("line", { x1: L, y1: B, x2: R, y2: B, stroke: "#111111", "stroke-width": 1.2 }, svg);
+    mk("line", { x1: L, y1: B, x2: L, y2: T0, stroke: "#111111", "stroke-width": 1.2 }, svg);
+    for (let e = 0; e <= Eg + 0.01; e += 0.2) mk("text", { x: xPx(e), y: B + 17, "text-anchor": "middle", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = e.toFixed(1);
+    for (const yv of [0, 0.5, 1.0, 1.5, 2.0, 2.5]) mk("text", { x: L - 8, y: yPx(yv) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = yv.toFixed(1);
+    mk("text", { x: (L + R) / 2, y: B + 40, "text-anchor": "middle", fill: "#111111", "font-size": 12.2, "font-weight": 600 }, svg).textContent = `E_T − E_V (eV)  [E_g = ${Eg.toFixed(2)} eV]`;
+    mk("text", { x: 18, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 18 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 12.2, "font-weight": 600 }, svg).textContent = lang === "zh" ? "距 Si 介面深度 x_int (nm)" : "Depth from Si x_int (nm)";
+
+    document.getElementById("t1-leg").innerHTML =
+      `<span class="legend-item"><span class="swatch-box" style="background:#F2F6FA; border-color:#0F4C81;"></span>${lang === "zh" ? "可視平行四邊形" : "Visible Gₚ/ω window"}</span>` +
+      `<span class="legend-item"><span class="swatch-box" style="background:#FAF2F1;"></span>${lang === "zh" ? "少數載子遮蔽半能隙" : "Minority-carrier blind half"}</span>` +
+      `<span class="legend-item"><span class="swatch-ac"></span>f_max (${fmtFreq(fmax)})</span>` +
+      `<span class="legend-item"><span class="swatch-line"></span>f_min (${fmtFreq(fmin)})</span>`;
+  }
+
+  /* =========================================================
+     TAB 2: C-V Hysteresis (Electrostatic Wedge + Shell)
+     ========================================================= */
+  function updateT2() {
+    const mat = document.querySelector('input[name="t2-mat"]:checked').value;
+    const tox = parseFloat(document.getElementById("t2-tox").value);
+    const fmin = parseFloat(document.getElementById("t2-fmin").value);
+    const fmax = Math.max(fmin + 1, parseFloat(document.getElementById("t2-fmax").value));
+    const rate = Math.pow(10, parseFloat(document.getElementById("t2-rate").value));
+    const thold = parseFloat(document.getElementById("t2-hold").value);
+    const T = parseFloat(document.getElementById("t2-T").value);
+    const EB = parseFloat(document.getElementById("t2-eb").value);
+    const logNbt = parseFloat(document.getElementById("t2-nbt").value);
+    const Nbt = Math.pow(10, logNbt);
+
+    document.getElementById("t2-val-tox").textContent = `${tox.toFixed(1)} nm`;
+    document.getElementById("t2-val-fmin").textContent = `${fmin >= 0 ? "+" : "−"}${Math.abs(fmin).toFixed(1)} MV/cm`;
+    document.getElementById("t2-val-fmax").textContent = `+${fmax.toFixed(1)} MV/cm`;
+    document.getElementById("t2-val-rate").textContent = `${rate >= 1 ? rate.toFixed(1) : rate.toFixed(2)} V/s`;
+    document.getElementById("t2-val-hold").textContent = `${thold.toFixed(0)} s`;
+    document.getElementById("t2-val-T").textContent = `${T.toFixed(0)} K`;
+    document.getElementById("t2-val-eb").textContent = `${EB.toFixed(2)} eV`;
+    document.getElementById("t2-val-nbt").textContent = logNbt.toFixed(2);
+
+    const { Eg } = siProps(T);
+    const dVg = 0.1 * (fmax - fmin) * tox; // V
+    const tEff = dVg / rate + thold;
+    const decE = kB * T * Math.LN10;
+    const fMid = 0.5 * (Math.abs(fmin) + Math.abs(fmax));
+    const phiB = mat === "hfo2" ? 1.5 : 3.1;
+    const epsOx = (mat === "hfo2" ? 20 : (mat === "sio2" ? 3.9 : 12)) * eps0;
+
+    // Field-thinned WKB attenuation integral
+    function decField(x, Fabs) {
+      const thin = Math.sqrt(Math.max(0.15, 1 - (0.1 * Fabs * x) / (2 * phiB)));
+      return wkbDec(mat, x) * thin;
+    }
+    const baseLogTau = -11 + EB / decE; // representative MOS capture prefactor 1e-11 s
+    const targetLo = Math.log10(0.217 * tEff);
+    const targetHi = Math.log10(31.6 * tEff);
+    let xMin = tox, xMax = 0;
+    for (let i = 0; i <= 200; i++) {
+      const xv = (i / 200) * tox;
+      if (baseLogTau + decField(xv, fMid) >= targetLo && xMin === tox) xMin = xv;
+      if (baseLogTau + decField(xv, Math.max(Math.abs(fmin), Math.abs(fmax))) <= targetHi) xMax = xv;
+    }
+    xMax = Math.max(xMin, xMax);
+    const xMid = 0.5 * (xMin + xMax);
+    const wtMid = Math.max(0, 1 - xMid / tox);
+    // dV_FB,hys (mV) = (q*Nbt/epsOx) * integral(tox - x, xMin..xMax)
+    const integralCm2 = ((tox - xMin) * (tox - xMin) - (tox - xMax) * (tox - xMax)) * 0.5 * 1e-14; // nm^2 -> cm^2
+    const dV_mV = (qEl * Nbt / epsOx) * integralCm2 * 1000;
+
+    document.getElementById("t2-o-shell").textContent = xMax > xMin ? `${xMin.toFixed(2)}–${xMax.toFixed(2)} nm` : (lang === "zh" ? "無活性殼層" : "None");
+    document.getElementById("t2-o-shell-s").textContent = `Δx = ${Math.max(0, xMax - xMin).toFixed(2)} nm`;
+    document.getElementById("t2-o-teff").textContent = fmtTime(tEff);
+    document.getElementById("t2-o-teff-s").textContent = `ΔV_G = ${dVg.toFixed(1)} V`;
+    document.getElementById("t2-o-wt").textContent = `${(wtMid * 100).toFixed(0)}%`;
+    document.getElementById("t2-o-dv").textContent = `${dV_mV.toFixed(1)} mV`;
+    document.getElementById("t2-o-dv").className = dV_mV >= 10 ? "readout-value accent" : "readout-value verm";
+    document.getElementById("t2-o-dv-s").textContent = dV_mV >= 10 ? (lang === "zh" ? "≥ 10 mV 可測" : "≥ 10 mV detectable") : (lang === "zh" ? "< 10 mV 雜訊下" : "< 10 mV below LOD");
+
+    // Draw SVG (x: 0..tox, y: -1.2..2.4 eV)
+    const svg = document.getElementById("t2-svg"); svg.innerHTML = "";
+    const L = 58, R = 656, T0 = 24, B = 266, W = R - L, H = B - T0;
+    const yMin = -1.2, yMax = 2.4;
+    const xPx = x => L + (x / tox) * W;
+    const yPx = e => B - ((e - yMin) / (yMax - yMin)) * H;
+    const eLo = x => 0.1 * fmin * x;
+    const eHi = x => Eg + 0.1 * fmax * x;
+    const defs = mk("defs", {}, svg);
+    mk("rect", { x: L, y: T0, width: W, height: H }, mk("clipPath", { id: "t2-clip" }, defs));
+    const g = mk("g", { "clip-path": "url(#t2-clip)" }, svg);
+
+    // Wedge polygon (thermodynamically swept by E_F)
+    const wPts = [];
+    for (let i = 0; i <= 40; i++) { const x = (i / 40) * tox; wPts.push(`${xPx(x).toFixed(1)},${yPx(eHi(x)).toFixed(1)}`); }
+    for (let i = 40; i >= 0; i--) { const x = (i / 40) * tox; wPts.push(`${xPx(x).toFixed(1)},${yPx(eLo(x)).toFixed(1)}`); }
+    mk("polygon", { points: wPts.join(" "), fill: "#F2F6FA", stroke: "#0F4C81", "stroke-width": 1.3 }, g);
+
+    // Active hysteresis shell polygon inside wedge
+    if (xMax > xMin) {
+      const sPts = [];
+      for (let i = 0; i <= 30; i++) { const x = xMin + (i / 30) * (xMax - xMin); sPts.push(`${xPx(x).toFixed(1)},${yPx(eHi(x)).toFixed(1)}`); }
+      for (let i = 30; i >= 0; i--) { const x = xMin + (i / 30) * (xMax - xMin); sPts.push(`${xPx(x).toFixed(1)},${yPx(eLo(x)).toFixed(1)}`); }
+      mk("polygon", { points: sPts.join(" "), fill: "#FAF2F1", stroke: "#B83A2D", "stroke-width": 1.7 }, g);
+    }
+
+    // Electrostatic weight reference line (1 - x/tox) mapped gently at bottom band
+    mk("line", { x1: L, y1: yPx(0), x2: R, y2: yPx(0), stroke: "#D8DCE0", "stroke-width": 1, "stroke-dasharray": "3,3" }, g);
+    mk("line", { x1: L, y1: yPx(Eg), x2: R, y2: yPx(Eg), stroke: "#D8DCE0", "stroke-width": 1, "stroke-dasharray": "3,3" }, g);
+    if (mat === "bilayer" && tox > 0.8) {
+      mk("line", { x1: xPx(0.8), y1: T0, x2: xPx(0.8), y2: B, stroke: "#8C98A4", "stroke-width": 1, "stroke-dasharray": "3,3" }, g);
+      mk("text", { x: xPx(0.8) + 4, y: T0 + 13, fill: "#575B5F", "font-size": 10.5, ...halo }, svg).textContent = "t_IL = 0.8 nm";
+    }
+    if (xMax > xMin) {
+      mk("text", { x: xPx(xMid), y: yPx((eLo(xMid) + eHi(xMid)) / 2), "text-anchor": "middle", fill: "#B83A2D", "font-size": 11, "font-weight": 700, ...halo }, svg).textContent = lang === "zh" ? "活性遲滯殼層" : "Hysteresis shell";
+    }
+    mk("text", { x: R - 8, y: T0 + 16, "text-anchor": "end", fill: "#575B5F", "font-size": 10.5, ...halo }, svg).textContent = lang === "zh" ? "楔形外：未掃過 E_F（零遲滯）" : "Outside wedge: never crosses E_F";
+
+    // Axes
+    mk("line", { x1: L, y1: B, x2: R, y2: B, stroke: "#111111", "stroke-width": 1.2 }, svg);
+    mk("line", { x1: L, y1: B, x2: L, y2: T0, stroke: "#111111", "stroke-width": 1.2 }, svg);
+    for (let x = 0; x <= tox + 0.01; x += 1) mk("text", { x: xPx(x), y: B + 17, "text-anchor": "middle", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = x.toFixed(0);
+    for (const e of [-1.2, -0.6, 0, 0.6, 1.2, 1.8, 2.4]) mk("text", { x: L - 8, y: yPx(e) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = e.toFixed(1);
+    mk("text", { x: (L + R) / 2, y: B + 40, "text-anchor": "middle", fill: "#111111", "font-size": 12.2, "font-weight": 600 }, svg).textContent = lang === "zh" ? "距 Si 介面距離 x_int (nm)" : "Distance from Si x_int (nm)";
+    mk("text", { x: 18, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 18 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 12.2, "font-weight": 600 }, svg).textContent = "E_T,0 − E_V(Si) (eV)";
+
+    document.getElementById("t2-leg").innerHTML =
+      `<span class="legend-item"><span class="swatch-box" style="background:#F2F6FA; border-color:#0F4C81;"></span>${lang === "zh" ? "靜電掃過楔形" : "Electrostatic E_F wedge"}</span>` +
+      `<span class="legend-item"><span class="swatch-box" style="background:#FAF2F1; border-color:#B83A2D;"></span>${lang === "zh" ? "遲滯活性殼層 [x_min, x_max]" : "Active hysteresis shell [x_min, x_max]"}</span>` +
+      `<span class="legend-item">${lang === "zh" ? "靠閘極側受 (1−x/t_ox) 衰減" : "Gate side fades via (1−x/t_ox)"}</span>`;
+  }
+
+  /* =========================================================
+     TAB 3: C-V Stretch-out (Terman), High-Low & Hump
+     ========================================================= */
+  function updateT3() {
+    const shape = document.querySelector('input[name="t3-shp"]:checked').value;
+    const fHF = parseFloat(document.querySelector('input[name="t3-fhf"]:checked').value);
+    const fLF = Math.pow(10, parseFloat(document.getElementById("t3-flf").value));
+    const tSw = Math.pow(10, parseFloat(document.getElementById("t3-tsw").value));
+    const ditPk = Math.pow(10, parseFloat(document.getElementById("t3-dit").value));
+    const Na = Math.pow(10, parseFloat(document.getElementById("t3-na").value));
+    const eot = parseFloat(document.getElementById("t3-eot").value);
+    const logTauTest = parseFloat(document.getElementById("t3-tau").value);
+    const jg = Math.pow(10, parseFloat(document.getElementById("t3-jg").value));
+
+    document.getElementById("t3-val-flf").textContent = fmtFreq(fLF);
+    document.getElementById("t3-val-tsw").textContent = fmtTime(tSw);
+    document.getElementById("t3-val-dit").textContent = parseFloat(document.getElementById("t3-dit").value).toFixed(1);
+    document.getElementById("t3-val-na").textContent = parseFloat(document.getElementById("t3-na").value).toFixed(2);
+    document.getElementById("t3-val-eot").textContent = `${eot.toFixed(1)} nm`;
+    document.getElementById("t3-val-tau").textContent = `${logTauTest >= 0 ? "+" : "−"}${Math.abs(logTauTest).toFixed(1)}`;
+    document.getElementById("t3-val-jg").textContent = `−${Math.abs(parseFloat(document.getElementById("t3-jg").value)).toFixed(1)}`;
+
+    const { ni } = siProps(300);
+    const epsSi = 11.7 * eps0;
+    const phiF = kB * 300 * Math.log(Na / ni);
+    const Wd = Math.sqrt((2 * epsSi * Math.max(0.1, phiF)) / (qEl * Na));
+    const CD = epsSi / Wd; // F/cm^2
+    const Cox = (3.9 * eps0) / (eot * 1e-7);
+    const ratio = (qEl * ditPk) / CD;
+    const wtHF = 2 * Math.PI * fHF * Math.pow(10, logTauTest);
+    const citFrac = 1 / (1 + wtHF * wtHF);
+    const citOverCD = ratio * citFrac;
+    const jDisp = Cox * (1.0 / tSw); // A/cm^2 assuming 1 V sweep
+
+    document.getElementById("t3-o-rat").textContent = ratio >= 10 ? ratio.toFixed(1) : ratio.toFixed(2);
+    document.getElementById("t3-o-cd").textContent = `C_D = ${(CD * 1e6).toFixed(2)} µF/cm²`;
+    const hlEl = document.getElementById("t3-o-hl");
+    const hlS = document.getElementById("t3-o-hl-s");
+    if (wtHF < 3) {
+      hlEl.textContent = lang === "zh" ? "低估 D_it" : "Underestimates D_it";
+      hlEl.className = "readout-value verm";
+      hlS.textContent = `ω_HF·τ = ${fmtDimless(wtHF)}`;
+    } else if (Math.pow(10, logTauTest) > tSw) {
+      hlEl.textContent = lang === "zh" ? "凍結／遲滯" : "Frozen / hysteresis";
+      hlEl.className = "readout-value";
+      hlS.textContent = "τ > t_sweep";
+    } else {
+      hlEl.textContent = lang === "zh" ? "有效窗口" : "Valid window";
+      hlEl.className = "readout-value accent";
+      hlS.textContent = `ω_HF·τ = ${fmtDimless(wtHF)}`;
+    }
+
+    const mEl = document.getElementById("t3-o-morph");
+    const mS = document.getElementById("t3-o-morph-s");
+    if (Math.pow(10, logTauTest) > tSw) {
+      mEl.textContent = lang === "zh" ? "剛性平移 ΔV_FB" : "Rigid ΔV_FB";
+      mEl.className = "readout-value";
+      mS.textContent = lang === "zh" ? "凍結態" : "Frozen";
+    } else if (shape === "peaked" && citOverCD >= 0.3) {
+      mEl.textContent = lang === "zh" ? "向上凸峰 (Hump)" : "Upward C-V Hump";
+      mEl.className = "readout-value verm";
+      mS.textContent = `C_it(ω)/C_D = ${citOverCD.toFixed(2)}`;
+    } else if (shape === "peaked" && wtHF > 1 && ratio >= 1) {
+      mEl.textContent = lang === "zh" ? "平臺／轉折 (Ledge)" : "Flat Ledge / Kink";
+      mEl.className = "readout-value accent";
+      mS.textContent = lang === "zh" ? "E_F 暫時釘扎" : "HF E_F pinning";
+    } else {
+      mEl.textContent = lang === "zh" ? "平滑 Stretch-out" : "Smooth Stretch-out";
+      mEl.className = "readout-value accent";
+      mS.textContent = `C_it(ω)/C_D = ${citOverCD.toFixed(2)}`;
+    }
+
+    const qsEl = document.getElementById("t3-o-qs");
+    const qsS = document.getElementById("t3-o-qs-s");
+    if (jg > 0.3 * jDisp) {
+      qsEl.textContent = lang === "zh" ? "QS 漏電崩潰" : "QS fails (J_G)";
+      qsEl.className = "readout-value verm";
+      qsS.textContent = `J_G > C_ox·dV/dt`;
+    } else {
+      qsEl.textContent = lang === "zh" ? "QS 可用" : "QS intact";
+      qsEl.className = "readout-value accent";
+      qsS.textContent = `J_disp ≈ ${fmtDimless(jDisp)} A/cm²`;
+    }
+
+    // Plot 3A: E_T - E_V vs log10(tau)
+    const sA = document.getElementById("t3-svg-a"); sA.innerHTML = "";
+    const L = 52, R = 442, T0 = 20, B = 272, W = R - L, H = B - T0;
+    const xA = e => L + (e / 1.12) * W;
+    const yA = lt => B - ((lt + 9) / 13) * H;
+    const ltHF = Math.log10(1 / (2 * Math.PI * fHF));
+    const ltLF = Math.log10(1 / (2 * Math.PI * fLF));
+    const ltSw = Math.log10(tSw);
+    // Zones
+    mk("rect", { x: L, y: T0, width: W, height: Math.max(0, yA(ltSw) - T0), fill: "#ECEFF2" }, sA);
+    mk("rect", { x: L, y: Math.max(T0, yA(ltSw)), width: W, height: Math.max(0, yA(ltHF) - Math.max(T0, yA(ltSw))), fill: "#F2F6FA" }, sA);
+    mk("rect", { x: L, y: Math.max(T0, yA(ltHF)), width: W, height: Math.max(0, B - Math.max(T0, yA(ltHF))), fill: "#FAF2F1" }, sA);
+    // Reference horizontal lines
+    mk("line", { x1: L, y1: yA(ltHF), x2: R, y2: yA(ltHF), stroke: "#B83A2D", "stroke-width": 1.5, "stroke-dasharray": "4,3" }, sA);
+    mk("line", { x1: L, y1: yA(ltLF), x2: R, y2: yA(ltLF), stroke: "#575B5F", "stroke-width": 1.3, "stroke-dasharray": "3,3" }, sA);
+    mk("line", { x1: L, y1: yA(ltSw), x2: R, y2: yA(ltSw), stroke: "#111111", "stroke-width": 1.5 }, sA);
+    // tau(E_T) curves for p-Si x=0 and x=0.5 nm
+    const drawTauE = (xInt, col, dash) => {
+      const pts = [];
+      for (let i = 0; i <= 50; i++) {
+        const e = (i / 50) * 1.12;
+        const lt = -11.5 + Math.min(e, 1.12 - e) / (kB * 300 * Math.LN10) + 5.08 * xInt;
+        if (lt >= -9 && lt <= 4) pts.push(`${xA(e).toFixed(1)},${yA(lt).toFixed(1)}`);
+      }
+      if (pts.length > 1) mk("polyline", { fill: "none", stroke: col, "stroke-width": dash ? 1.4 : 2.1, "stroke-dasharray": dash, points: pts.join(" ") }, sA);
+    };
+    drawTauE(0, "#0F4C81", "");
+    drawTauE(0.5, "#575B5F", "4,3");
+    mk("text", { x: R - 6, y: yA(ltSw) - 5, "text-anchor": "end", fill: "#111111", "font-size": 10, "font-weight": 600, ...halo }, sA).textContent = "t_sweep (frozen above)";
+    mk("text", { x: L + 6, y: yA(ltHF) + 12, "text-anchor": "start", fill: "#B83A2D", "font-size": 10, "font-weight": 600, ...halo }, sA).textContent = `1/ω_HF (${fmtFreq(fHF)})`;
+    mk("text", { x: L + 6, y: yA(ltLF) - 5, fill: "#575B5F", "font-size": 10, ...halo }, sA).textContent = `1/ω_LF`;
+    mk("line", { x1: L, y1: B, x2: R, y2: B, stroke: "#111111", "stroke-width": 1.2 }, sA);
+    mk("line", { x1: L, y1: B, x2: L, y2: T0, stroke: "#111111", "stroke-width": 1.2 }, sA);
+    for (const e of [0, 0.2, 0.4, 0.6, 0.8, 1.0]) mk("text", { x: xA(e), y: B + 16, "text-anchor": "middle", fill: "#575B5F", "font-size": 10.5 }, sA).textContent = e.toFixed(1);
+    for (const lt of [-9, -6, -3, 0, 3]) mk("text", { x: L - 6, y: yA(lt) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 10.5 }, sA).textContent = lt;
+    mk("text", { x: (L + R) / 2, y: B + 36, "text-anchor": "middle", fill: "#111111", "font-size": 11.5, "font-weight": 600 }, sA).textContent = "E_T − E_V (eV)";
+    mk("text", { x: 14, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 11.5, "font-weight": 600 }, sA).textContent = "log₁₀(τ / s)";
+
+    // Plot 3B: Phase map log10(omega*tau) vs log10(q^2 Dit / CD)
+    const sB = document.getElementById("t3-svg-b"); sB.innerHTML = "";
+    const xB = lx => L + ((lx + 3) / 6) * W;
+    const yB = ly => B - ((ly + 2) / 4) * H;
+    const defsB = mk("defs", {}, sB);
+    mk("rect", { x: L, y: T0, width: W, height: H }, mk("clipPath", { id: "t3b-clip" }, defsB));
+    const gB = mk("g", { "clip-path": "url(#t3b-clip)" }, sB);
+    // Hump boundary y = log10(0.3 * (1 + 10^(2x)))
+    const hPts = [`${xB(-3)},${yB(2)}`];
+    for (let i = 60; i >= 0; i--) {
+      const lx = -3 + (i / 60) * 6;
+      const ly = Math.log10(0.3 * (1 + Math.pow(10, 2 * lx)));
+      hPts.push(`${xB(lx).toFixed(1)},${yB(Math.min(2, ly)).toFixed(1)}`);
+    }
+    hPts.push(`${xB(3)},${yB(2)}`);
+    mk("polygon", { points: hPts.join(" "), fill: shape === "peaked" ? "#FAF2F1" : "#F2F6FA" }, gB);
+    // Ledge quadrant: x > 0 and y > 0
+    mk("rect", { x: xB(0), y: T0, width: R - xB(0), height: yB(0) - T0, fill: "#ECEFF2", opacity: 0.65 }, gB);
+    const bLine = [];
+    for (let i = 0; i <= 60; i++) {
+      const lx = -3 + (i / 60) * 6;
+      const ly = Math.log10(0.3 * (1 + Math.pow(10, 2 * lx)));
+      if (ly <= 2.1) bLine.push(`${xB(lx).toFixed(1)},${yB(ly).toFixed(1)}`);
+    }
+    mk("polyline", { fill: "none", stroke: "#B83A2D", "stroke-width": 2, points: bLine.join(" ") }, gB);
+    mk("line", { x1: xB(0), y1: T0, x2: xB(0), y2: B, stroke: "#8C98A4", "stroke-width": 1.1, "stroke-dasharray": "3,3" }, gB);
+
+    mk("text", { x: xB(-1.5), y: yB(1.0), "text-anchor": "middle", fill: shape === "peaked" ? "#B83A2D" : "#0F4C81", "font-size": 10.8, "font-weight": 700, ...halo }, sB).textContent = shape === "peaked" ? "Upward Hump" : "Flat Stretch-out";
+    mk("text", { x: xB(1.5), y: yB(0.55), "text-anchor": "middle", fill: "#575B5F", "font-size": 10.5, "font-weight": 600, ...halo }, sB).textContent = "HF Ledge";
+    mk("text", { x: xB(-0.5), y: yB(-1.2), "text-anchor": "middle", fill: "#575B5F", "font-size": 10.5, ...halo }, sB).textContent = "Low / Smooth";
+
+    // Operating point
+    const ox = Math.max(-3, Math.min(3, Math.log10(wtHF)));
+    const oy = Math.max(-2, Math.min(2, Math.log10(ratio)));
+    mk("circle", { cx: xB(ox), cy: yB(oy), r: 5.8, fill: (shape === "peaked" && citOverCD >= 0.3) ? "#B83A2D" : "#0F4C81", stroke: "#FFFFFF", "stroke-width": 2 }, sB);
+
+    mk("line", { x1: L, y1: B, x2: R, y2: B, stroke: "#111111", "stroke-width": 1.2 }, sB);
+    mk("line", { x1: L, y1: B, x2: L, y2: T0, stroke: "#111111", "stroke-width": 1.2 }, sB);
+    for (const lx of [-3, -2, -1, 0, 1, 2, 3]) mk("text", { x: xB(lx), y: B + 16, "text-anchor": "middle", fill: "#575B5F", "font-size": 10.5 }, sB).textContent = lx;
+    for (const ly of [-2, -1, 0, 1, 2]) mk("text", { x: L - 6, y: yB(ly) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 10.5 }, sB).textContent = ly;
+    mk("text", { x: (L + R) / 2, y: B + 36, "text-anchor": "middle", fill: "#111111", "font-size": 11.5, "font-weight": 600 }, sB).textContent = "log₁₀(ω_HF · τ)";
+    mk("text", { x: 14, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 11.5, "font-weight": 600 }, sB).textContent = "log₁₀(q²D_it / C_D)";
+
+    document.getElementById("t3-leg").innerHTML =
+      `<span class="legend-item"><span class="swatch-box" style="background:#F2F6FA;"></span>${lang === "zh" ? "High-Low／Terman 有效區" : "Valid High-Low / Terman"}</span>` +
+      `<span class="legend-item"><span class="swatch-box" style="background:#FAF2F1;"></span>${lang === "zh" ? "HF 汙染／Hump 區" : "HF C_it / Hump zone"}</span>` +
+      `<span class="legend-item"><span class="swatch-box" style="background:#ECEFF2;"></span>${lang === "zh" ? "凍結／平臺區" : "Frozen / Ledge"}</span>`;
+  }
+
+  /* =========================================================
+     TAB 4: Charge Pumping (Groeseneken et al. 1984)
+     ========================================================= */
+  function updateT4() {
+    const mat = document.querySelector('input[name="t4-mat"]:checked').value;
+    const fcp = Math.pow(10, parseFloat(document.getElementById("t4-fcp").value));
+    const tr = Math.pow(10, parseFloat(document.getElementById("t4-tr").value));
+    const tf = Math.pow(10, parseFloat(document.getElementById("t4-tf").value));
+    const dVg = parseFloat(document.getElementById("t4-dvg").value);
+    const vtf = parseFloat(document.getElementById("t4-vtf").value);
+    const T = parseFloat(document.getElementById("t4-T").value);
+    const sig = Math.pow(10, parseFloat(document.getElementById("t4-sig").value));
+    const EB = parseFloat(document.getElementById("t4-eb").value);
+    const dit = Math.pow(10, parseFloat(document.getElementById("t4-dit").value));
+    const L_um = Math.pow(10, parseFloat(document.getElementById("t4-L").value));
+    const jg = Math.pow(10, parseFloat(document.getElementById("t4-jg").value));
+
+    document.getElementById("t4-val-fcp").textContent = fmtFreq(fcp);
+    document.getElementById("t4-val-tr").textContent = fmtTime(tr);
+    document.getElementById("t4-val-tf").textContent = fmtTime(tf);
+    document.getElementById("t4-val-dvg").textContent = `${dVg.toFixed(1)} V`;
+    document.getElementById("t4-val-vtf").textContent = `${vtf.toFixed(1)} V`;
+    document.getElementById("t4-val-T").textContent = `${T.toFixed(0)} K`;
+    document.getElementById("t4-val-sig").textContent = `−${Math.abs(parseFloat(document.getElementById("t4-sig").value)).toFixed(2)}`;
+    document.getElementById("t4-val-eb").textContent = `${EB.toFixed(2)} eV`;
+    document.getElementById("t4-val-dit").textContent = parseFloat(document.getElementById("t4-dit").value).toFixed(2);
+    document.getElementById("t4-val-L").textContent = `${L_um.toFixed(L_um < 1 ? 2 : 1)} µm`;
+    document.getElementById("t4-val-jg").textContent = `−${Math.abs(parseFloat(document.getElementById("t4-jg").value)).toFixed(1)}`;
+
+    const { Eg, Nc, Nv, vth } = siProps(T);
+    const alpha = Math.min(0.9, vtf / dVg);
+    const tEmH = alpha * tr, tEmE = alpha * tf;
+    const decE = kB * T * Math.LN10;
+    const eH = x => Math.max(0, Math.min(Eg, kB * T * Math.log(Math.max(1, vth * sig * Nv * tEmH)) - decE * wkbDec(mat, x)));
+    const eE = x => Math.max(0, Math.min(Eg, Eg - kB * T * Math.log(Math.max(1, vth * sig * Nc * tEmE)) + decE * wkbDec(mat, x)));
+    const tPlat = Math.max(1e-9, 0.5 / fcp - 0.5 * (tr + tf));
+    const dCap = Math.log10(1e19 * vth * sig * tPlat) - EB / decE;
+    const xMax = Math.max(0, Math.min(2.5, xFromDec(mat, dCap)));
+    const eH0 = eH(0), eE0 = eE(0);
+    const dECP = Math.max(0, eE0 - eH0);
+    const jCP = qEl * fcp * dit * dECP; // A/cm^2
+    const tTransit = Math.pow(L_um * 1e-4, 2) / (300 * Math.max(0.2, dVg)); // s (mu=300 cm2/Vs)
+
+    document.getElementById("t4-o-ew").textContent = `${dECP.toFixed(2)} eV`;
+    document.getElementById("t4-o-ew-s").textContent = `[${eH0.toFixed(2)}, ${eE0.toFixed(2)}] eV`;
+    document.getElementById("t4-o-xd").textContent = `${xMax.toFixed(2)} nm`;
+    document.getElementById("t4-o-xd-s").textContent = `t_plat = ${fmtTime(tPlat)}`;
+    document.getElementById("t4-o-icp").textContent = fmtDimless(jCP);
+    const artEl = document.getElementById("t4-o-art");
+    const artS = document.getElementById("t4-o-art-s");
+    if (jg > 0.2 * jCP) {
+      artEl.textContent = lang === "zh" ? "閘漏電遮蔽" : "Leakage masked";
+      artEl.className = "readout-value verm";
+      artS.textContent = "J_G > 0.2·J_CP";
+    } else if (tTransit > Math.min(tr, tf)) {
+      artEl.textContent = lang === "zh" ? "幾何電流偽影" : "Geometric current";
+      artEl.className = "readout-value verm";
+      artS.textContent = `t_tr = ${fmtTime(tTransit)}`;
+    } else {
+      artEl.textContent = lang === "zh" ? "有效窗口" : "Clean CP signal";
+      artEl.className = "readout-value accent";
+      artS.textContent = `t_tr = ${fmtTime(tTransit)}`;
+    }
+
+    // Draw SVG (x: 0..Eg, y: 0..2.5 nm)
+    const svg = document.getElementById("t4-svg"); svg.innerHTML = "";
+    const L = 58, R = 656, T0 = 24, B = 266, W = R - L, H = B - T0;
+    const xPx = e => L + (e / Eg) * W;
+    const yPx = x => B - (x / 2.5) * H;
+    const defs = mk("defs", {}, svg);
+    mk("rect", { x: L, y: T0, width: W, height: H }, mk("clipPath", { id: "t4-clip" }, defs));
+    const g = mk("g", { "clip-path": "url(#t4-clip)" }, svg);
+
+    // Blind background
+    mk("rect", { x: L, y: T0, width: W, height: H, fill: "#FAF2F1", opacity: 0.7 }, g);
+    // Visible CP trapezoid polygon
+    const cPts = [];
+    for (let i = 0; i <= 50; i++) {
+      const xv = (i / 50) * xMax;
+      const ehv = eH(xv), eev = eE(xv);
+      if (eev > ehv + 0.005) cPts.push({ xv, ehv, eev });
+    }
+    if (cPts.length > 1) {
+      const poly = cPts.map(p => `${xPx(p.ehv).toFixed(1)},${yPx(p.xv).toFixed(1)}`).concat(
+        [...cPts].reverse().map(p => `${xPx(p.eev).toFixed(1)},${yPx(p.xv).toFixed(1)}`)
+      );
+      mk("polygon", { points: poly.join(" "), fill: "#F2F6FA", stroke: "#0F4C81", "stroke-width": 2 }, g);
+    }
+    // Ceiling & IL lines
+    mk("line", { x1: L, y1: yPx(xMax), x2: R, y2: yPx(xMax), stroke: "#2C3136", "stroke-width": 1.4, "stroke-dasharray": "5,3" }, g);
+    if (mat === "bilayer") {
+      mk("line", { x1: L, y1: yPx(0.8), x2: R, y2: yPx(0.8), stroke: "#8C98A4", "stroke-width": 1, "stroke-dasharray": "3,3" }, g);
+      mk("text", { x: R - 6, y: yPx(0.8) - 5, "text-anchor": "end", fill: "#575B5F", "font-size": 10.5, ...halo }, svg).textContent = "t_IL = 0.8 nm";
+    }
+    mk("text", { x: (L + R) / 2, y: Math.max(T0 + 16, yPx(xMax) - 7), "text-anchor": "middle", fill: "#2C3136", "font-size": 10.8, "font-weight": 600, ...halo }, svg).textContent = `Capture ceiling x_max = ${xMax.toFixed(2)} nm`;
+    if (cPts.length > 2) {
+      mk("text", { x: (L + R) / 2, y: yPx(Math.min(xMax * 0.45, 0.9)), "text-anchor": "middle", fill: "#0F4C81", "font-size": 11.5, "font-weight": 700, ...halo }, svg).textContent = lang === "zh" ? "可視 Charge Pumping 盒" : "Visible CP box";
+    }
+    mk("line", { x1: L, y1: B, x2: R, y2: B, stroke: "#111111", "stroke-width": 1.2 }, svg);
+    mk("line", { x1: L, y1: B, x2: L, y2: T0, stroke: "#111111", "stroke-width": 1.2 }, svg);
+    for (let e = 0; e <= Eg + 0.01; e += 0.2) mk("text", { x: xPx(e), y: B + 17, "text-anchor": "middle", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = e.toFixed(1);
+    for (const yv of [0, 0.5, 1.0, 1.5, 2.0, 2.5]) mk("text", { x: L - 8, y: yPx(yv) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = yv.toFixed(1);
+    mk("text", { x: (L + R) / 2, y: B + 40, "text-anchor": "middle", fill: "#111111", "font-size": 12.2, "font-weight": 600 }, svg).textContent = `E_T − E_V (eV)  [E_g = ${Eg.toFixed(2)} eV]`;
+    mk("text", { x: 18, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 18 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 12.2, "font-weight": 600 }, svg).textContent = lang === "zh" ? "距 Si 介面深度 x_int (nm)" : "Depth from Si x_int (nm)";
+
+    document.getElementById("t4-leg").innerHTML =
+      `<span class="legend-item"><span class="swatch-box" style="background:#F2F6FA; border-color:#0F4C81;"></span>${lang === "zh" ? "可視 CP 複合盒" : "Visible CP recombination box"}</span>` +
+      `<span class="legend-item"><span class="swatch-box" style="background:#FAF2F1;"></span>${lang === "zh" ? "能帶邊緣逃逸／過深盲區" : "Band-edge emission / deep blind zone"}</span>`;
+  }
+
+  /* =========================================================
+     TAB 5: Consolidated NMP & WKB Kinetic Freezing Lab
+     ========================================================= */
+  function updateT5() {
+    const mat = document.querySelector('input[name="t5-mat"]:checked').value;
+    const winKey = document.querySelector('input[name="t5-win"]:checked').value;
+    const fac = parseFloat(document.querySelector('input[name="t5-fac"]:checked').value);
+    const thm = document.querySelector('input[name="t5-thm"]:checked').value;
+    const T = parseFloat(document.getElementById("t5-T").value);
+    const EB = parseFloat(document.getElementById("t5-EB").value);
+    const xInt = parseFloat(document.getElementById("t5-x").value);
+    const logTm = parseFloat(document.getElementById("t5-tm").value);
+    const logT0 = parseFloat(document.getElementById("t5-t0").value);
+    const wb = winKey === "hi" ? { lo: -0.66, hi: 2.5 } : { lo: -0.66, hi: 1.5 };
+    const Teff = thm === "classical" ? T : (150 / Math.tanh(150 / T));
+    const logTac = fac > 0 ? Math.log10(1 / (2 * Math.PI * fac)) : null;
+    const fLbl = { "1000": "1 kHz", "100000": "100 kHz", "1000000": "1 MHz" }[String(fac)] || "";
+
+    document.getElementById("t5-val-T").textContent = thm === "quantum" ? `${T.toFixed(0)} K (T_eff ${Teff.toFixed(0)} K)` : `${T.toFixed(0)} K`;
+    document.getElementById("t5-val-EB").textContent = `${EB.toFixed(2)} eV`;
+    document.getElementById("t5-val-x").textContent = `${xInt.toFixed(2)} nm`;
+    document.getElementById("t5-val-tm").textContent = `${fmtTime(Math.pow(10, logTm))} (${fmtExp(logTm)})`;
+    document.getElementById("t5-val-t0").textContent = `${fmtTime(Math.pow(10, logT0))} (${fmtExp(logT0)})`;
+
+    const decPerEv = 1 / (kB * Teff * Math.LN10);
+    const logTau = logT0 + EB * decPerEv + wkbDec(mat, xInt);
+    const logDK = logTau - logTm;
+    const isInv = (fac > 0 && logTm < logTac);
+    const wt = fac > 0 ? Math.pow(10, Math.max(-20, Math.min(20, logTau - logTac))) : null;
+    const respTr = 1 - Math.exp(-1 / Math.pow(10, Math.max(-20, Math.min(20, logDK))));
+
+    document.getElementById("t5-o-tau").textContent = logTau > 30 ? `>10${toSup("30")} s` : fmtTime(Math.pow(10, logTau));
+    document.getElementById("t5-o-dk").textContent = `${logDK >= 0 ? "+" : "−"}${Math.abs(logDK).toFixed(2)} dec`;
+    document.getElementById("t5-o-wt").textContent = fac > 0 ? fmtDimless(wt) : (lang === "zh" ? "關閉" : "Off");
+
+    const rEl = document.getElementById("t5-o-reg");
+    let pCol = "#0F4C81";
+    if (isInv) { rEl.textContent = lang === "zh" ? "非物理：t_sweep < 1/ω" : "Invalid: t_sweep < 1/ω"; rEl.className = "readout-value verm"; pCol = "#B83A2D"; }
+    else if (logDK > wb.hi) { rEl.textContent = lang === "zh" ? "3A 凍結態" : "3A Frozen"; rEl.className = "readout-value accent"; pCol = "#0F4C81"; }
+    else if (logDK >= wb.lo) { rEl.textContent = lang === "zh" ? "3B 遲滯／BTI" : "3B Hysteresis / BTI"; rEl.className = "readout-value verm"; pCol = "#B83A2D"; }
+    else if (fac > 0 && wt > 31.6) { rEl.textContent = "HF Stretch-out"; rEl.className = "readout-value accent"; pCol = "#0F4C81"; }
+    else if (fac > 0 && wt >= 0.0316) { rEl.textContent = lang === "zh" ? "Gₚ/ω 電導峰" : "Gₚ/ω Peak"; rEl.className = "readout-value verm"; pCol = "#B83A2D"; }
+    else { rEl.textContent = fac > 0 ? (lang === "zh" ? "AC 平衡（可現凸峰）" : "AC Eq (Hump-Capable)") : "3C Fast"; rEl.className = "readout-value"; pCol = "#111111"; }
+
+    // 4-channel diagnostic strip
+    const dh = document.getElementById("t5-dh"), dhS = document.getElementById("t5-dh-s");
+    const ds = document.getElementById("t5-ds"), dsS = document.getElementById("t5-ds-s");
+    if (logDK > wb.hi) { dh.textContent = lang === "zh" ? "無（凍結）" : "None (frozen)"; dh.className = "cv-diag-val"; ds.textContent = lang === "zh" ? "無（剛性平移）" : "None (rigid ΔV_FB)"; ds.className = "cv-diag-val"; dsS.textContent = lang === "zh" ? "無拉寬" : "No stretch"; }
+    else if (logDK >= wb.lo) { dh.textContent = lang === "zh" ? "顯著" : "Strong"; dh.className = "cv-diag-val verm"; ds.textContent = lang === "zh" ? "部分（隨掃速）" : "Partial"; ds.className = "cv-diag-val"; dsS.textContent = lang === "zh" ? "隨掃速拉寬" : "Rate-dependent"; }
+    else { dh.textContent = lang === "zh" ? "無（準平衡）" : "None (quasi-eq)"; dh.className = "cv-diag-val"; ds.textContent = lang === "zh" ? "完整（DC 平衡）" : "Full (DC eq.)"; ds.className = "cv-diag-val accent"; dsS.textContent = lang === "zh" ? "偏壓軸拉寬" : "Voltage-axis stretch"; }
+    dhS.textContent = `f(t_sweep) = ${fmtPct(respTr)}`;
+
+    const dg = document.getElementById("t5-dg"), dgS = document.getElementById("t5-dg-s");
+    const du = document.getElementById("t5-du"), duS = document.getElementById("t5-du-s");
+    if (fac <= 0) { dg.textContent = "Off"; dg.className = "cv-diag-val"; dgS.textContent = ""; du.textContent = "Off"; du.className = "cv-diag-val"; duS.textContent = ""; }
+    else if (isInv) { dg.textContent = "t_sweep < 1/ω"; dg.className = "cv-diag-val verm"; dgS.textContent = ""; du.textContent = "t_sweep < 1/ω"; du.className = "cv-diag-val verm"; duS.textContent = ""; }
+    else {
+      const g1 = 2 / (wt + 1 / wt);
+      const gc = Math.min(1, (wt < 1e-4 ? wt / 2 : Math.log(1 + wt * wt) / (2 * wt)) / 0.4024);
+      dg.textContent = wt > 31.6 ? "Weak (ωτ ≫ 1)" : (wt >= 0.0316 ? "Peak (ωτ ~ 1)" : "Above f (ωτ ≪ 1)");
+      dg.className = (wt <= 31.6 && wt >= 0.0316) ? "cv-diag-val verm" : "cv-diag-val";
+      dgS.textContent = `1-lvl ${fmtPct(g1)} / cont ${fmtPct(gc)}`;
+      const cf = 1 / (1 + wt * wt);
+      du.textContent = cf >= 0.5 ? (lang === "zh" ? "最大凸峰" : "Max hump") : (cf >= 0.05 ? (lang === "zh" ? "頻散凸峰" : "Dispersive hump") : (lang === "zh" ? "無凸峰" : "No hump"));
+      du.className = cf >= 0.5 ? "cv-diag-val verm" : (cf >= 0.05 ? "cv-diag-val accent" : "cv-diag-val");
+      duS.textContent = `C_it(ω)/C_it(0) = ${fmtPct(cf)}`;
+    }
+
+    // SVG #t5-svg
+    const svg = document.getElementById("t5-svg"); svg.innerHTML = "";
+    const L = 60, R = 654, T0 = 28, B = 258, W = R - L, H = B - T0, N = 120;
+    const xPx = x => L + (x / 3.0) * W, ebPx = eb => B - (eb / 1.6) * H;
+    const ebAt = (lt, x) => (lt - logT0 - wkbDec(mat, x)) / decPerEv;
+    const cY = y => Math.max(0, Math.min(1.6, y));
+    const bPoly = (lo, hi) => {
+      const p = [];
+      for (let i = 0; i <= N; i++) { const x = i / N * 3; p.push(`${xPx(x).toFixed(1)},${ebPx(cY(ebAt(hi, x))).toFixed(1)}`); }
+      for (let i = N; i >= 0; i--) { const x = i / N * 3; p.push(`${xPx(x).toFixed(1)},${ebPx(cY(ebAt(lo, x))).toFixed(1)}`); }
+      return p.join(" ");
+    };
+    const fp = [];
+    for (let i = 0; i <= N; i++) fp.push(`${xPx(i / N * 3).toFixed(1)},${ebPx(1.6).toFixed(1)}`);
+    for (let i = N; i >= 0; i--) { const x = i / N * 3; fp.push(`${xPx(x).toFixed(1)},${ebPx(cY(ebAt(logTm + wb.hi, x))).toFixed(1)}`); }
+    mk("polygon", { points: fp.join(" "), fill: "#F2F6FA" }, svg);
+    if (fac > 0) mk("polygon", { points: bPoly(logTac - 1.5, logTac + 1.5), fill: "#ECEFF2", opacity: 0.72 }, svg);
+    mk("polygon", { points: bPoly(logTm + wb.lo, logTm + wb.hi), fill: "#FAF2F1", opacity: 0.80 }, svg);
+    for (const eb of [0, 0.4, 0.8, 1.2, 1.6]) { mk("line", { x1: L, y1: ebPx(eb), x2: R, y2: ebPx(eb), stroke: "#ECEFF2" }, svg); mk("text", { x: L - 8, y: ebPx(eb) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = eb.toFixed(1); }
+    for (const x of [0, 0.5, 1, 1.5, 2, 2.5, 3]) mk("text", { x: xPx(x), y: B + 17, "text-anchor": "middle", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = x.toFixed(1);
+    mk("line", { x1: L, y1: B, x2: R, y2: B, stroke: "#111111", "stroke-width": 1.2 }, svg);
+    mk("line", { x1: L, y1: B, x2: L, y2: T0, stroke: "#111111", "stroke-width": 1.2 }, svg);
+    if (mat === "bilayer") mk("line", { x1: xPx(0.8), y1: T0, x2: xPx(0.8), y2: B, stroke: "#B8C0CC", "stroke-dasharray": "3,3" }, svg);
+
+    const cx = xPx(xInt), cy = ebPx(EB);
+    mk("line", { x1: cx, y1: B, x2: cx, y2: cy, stroke: pCol, "stroke-dasharray": "2,3" }, svg);
+    mk("line", { x1: L, y1: cy, x2: cx, y2: cy, stroke: pCol, "stroke-dasharray": "2,3" }, svg);
+
+    const lvls = [
+      { lt: logTm, l: "t_sweep", c: "#0F4C81", d: "", w: 2.3, dy: -6, f: [0.55, 0.35, 0.72] },
+      { lt: logTm + wb.hi, l: `+${wb.hi.toFixed(2)} dec`, c: "#B83A2D", d: "2,3", w: 1.2, dy: -6, f: [0.78, 0.25, 0.50] },
+      { lt: logTm + wb.lo, l: `${wb.lo.toFixed(2).replace("-", "−")} dec`, c: "#B83A2D", d: "2,3", w: 1.2, dy: 13, f: [0.28, 0.72, 0.48] }
+    ];
+    if (fac > 0) lvls.push({ lt: logTac, l: `1/ω (${fLbl})`, c: "#2C3136", d: "6,3,2,3", w: 1.7, dy: -6, f: [0.42, 0.65, 0.25] });
+    lvls.push({ lt: 7, l: `10${toSup("7")} s`, c: "#8C98A4", d: "4,4", w: 1, dy: -5, f: [0.86, 0.65] }, { lt: -6, l: `10${toSup("-6")} s`, c: "#8C98A4", d: "4,4", w: 1, dy: 12, f: [0.70, 0.38] });
+    const placed = [{ x1: cx - 15, y1: cy - 15, x2: cx + 15, y2: cy + 15 }];
+    if (mat === "bilayer") { mk("text", { x: xPx(0.8) + 4, y: T0 + 13, fill: "#575B5F", "font-size": 10.5, ...halo }, svg).textContent = "t_IL = 0.8 nm"; placed.push({ x1: xPx(0.8), y1: T0, x2: xPx(0.8) + 74, y2: T0 + 18 }); }
+
+    const curves = lvls.map(lv => {
+      const raw = [];
+      for (let i = 0; i <= N; i++) { const x = i / N * 3, y = ebAt(lv.lt, x); if (y >= 0 && y <= 1.6) raw.push({ x, px: xPx(x), py: ebPx(y) }); }
+      return { lv, raw };
+    });
+    [...curves].reverse().forEach(({ lv, raw }) => {
+      if (raw.length > 1) { const a = { fill: "none", stroke: lv.c, "stroke-width": lv.w, points: raw.map(p => `${p.px.toFixed(1)},${p.py.toFixed(1)}`).join(" ") }; if (lv.d) a["stroke-dasharray"] = lv.d; mk("polyline", a, svg); }
+    });
+    curves.forEach(({ lv, raw }) => {
+      if (raw.length < 6) return;
+      for (const f of lv.f) {
+        const idx = Math.max(2, Math.min(raw.length - 3, Math.round(f * (raw.length - 1))));
+        const p = raw[idx]; if (mat === "bilayer" && Math.abs(p.x - 0.8) < 0.24) continue;
+        const ang = Math.atan2(raw[idx + 2].py - raw[idx - 2].py, raw[idx + 2].px - raw[idx - 2].px);
+        const box = { x1: p.px - 36, y1: p.py + lv.dy - 9, x2: p.px + 36, y2: p.py + lv.dy + 9 };
+        if (box.x1 < L + 3 || box.x2 > R - 3 || box.y1 < T0 + 3 || box.y2 > B - 3) continue;
+        if (!placed.some(b => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2))) {
+          placed.push(box);
+          const grp = mk("g", { transform: `translate(${p.px.toFixed(1)},${p.py.toFixed(1)}) rotate(${(ang * 180 / Math.PI).toFixed(1)})` }, svg);
+          mk("text", { x: 0, y: lv.dy, "text-anchor": "middle", fill: lv.c, "font-size": 10.5, "font-weight": 600, ...halo }, grp).textContent = lv.l;
+          break;
+        }
+      }
+    });
+    mk("circle", { cx, cy, r: 6, fill: pCol, stroke: "#FFFFFF", "stroke-width": 2 }, svg);
+    mk("text", { x: L + 6, y: T0 - 9, fill: "#575B5F", "font-size": 10.8 }, svg).textContent = `T = ${T} K, T_eff = ${Teff.toFixed(0)} K, τ₀ = ${fmtExp(logT0)} s${fac > 0 ? ", f = " + fLbl : ""}, F_ox = 0`;
+    mk("text", { x: (L + R) / 2, y: B + 40, "text-anchor": "middle", fill: "#111111", "font-size": 12, "font-weight": 600 }, svg).textContent = lang === "zh" ? "距 Si 介面距離 x_int (nm)" : "Distance from Si x_int (nm)";
+    mk("text", { x: 18, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 18 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 12, "font-weight": 600 }, svg).textContent = lang === "zh" ? "熱活化能障 E_B (eV)" : "Thermal barrier E_B (eV)";
+    document.getElementById("t5-leg").innerHTML =
+      `<span class="legend-item"><span class="swatch-dot" style="background:#0F4C81;"></span>3A Frozen</span>` +
+      `<span class="legend-item"><span class="swatch-dot" style="background:#B83A2D;"></span>3B Hysteresis</span>` +
+      `<span class="legend-item"><span class="swatch-line"></span>τ = t_sweep</span>` +
+      (fac > 0 ? `<span class="legend-item"><span class="swatch-ac"></span>1/ω</span><span class="legend-item"><span class="swatch-box" style="background:#ECEFF2;"></span>Gₚ/ω (±1.5 dec)</span>` : "");
+  }
+
+  function updateT5CC() {
+    const Erel = parseFloat(document.getElementById("t5-erel").value);
+    const dE = parseFloat(document.getElementById("t5-de").value);
+    const Qc = (Erel - dE) / (2 * Erel), Ec = Erel * (Qc - 1) * (Qc - 1), EB21 = Math.max(0, Ec - dE), Eopt = Erel + dE;
+    document.getElementById("t5-val-erel").textContent = `${Erel.toFixed(2)} eV`;
+    document.getElementById("t5-val-de").textContent = `${dE >= 0 ? "+" : "−"}${Math.abs(dE).toFixed(2)} eV`;
+    document.getElementById("t5-eb12").textContent = `${Ec.toFixed(2)} eV`;
+    document.getElementById("t5-eb21").textContent = `${EB21.toFixed(2)} eV`;
+    document.getElementById("t5-eopt").textContent = `${Eopt.toFixed(2)} eV`;
+
+    const svg = document.getElementById("t5-svg-cc"); svg.innerHTML = "";
+    const L = 50, R = 438, T0 = 22, B = 270, qMin = -0.45, qMax = 1.45, eMin = -0.5, eMax = 2.4;
+    const xQ = q => L + ((q - qMin) / (qMax - qMin)) * (R - L), yE = e => B - ((e - eMin) / (eMax - eMin)) * (B - T0);
+    const p1 = [], p2 = [];
+    for (let i = 0; i <= 100; i++) {
+      const q = qMin + (i / 100) * (qMax - qMin), e1 = Erel * (q - 1) * (q - 1), e2 = dE + Erel * q * q;
+      if (e1 >= eMin && e1 <= eMax) p1.push(`${xQ(q).toFixed(1)},${yE(e1).toFixed(1)}`);
+      if (e2 >= eMin && e2 <= eMax) p2.push(`${xQ(q).toFixed(1)},${yE(e2).toFixed(1)}`);
+    }
+    mk("line", { x1: L, y1: B, x2: R, y2: B, stroke: "#111111", "stroke-width": 1.2 }, svg);
+    mk("line", { x1: L, y1: B, x2: L, y2: T0, stroke: "#111111", "stroke-width": 1.2 }, svg);
+    if (p2.length > 1) mk("polyline", { fill: "none", stroke: "#575B5F", "stroke-width": 2.2, points: p2.join(" ") }, svg);
+    if (p1.length > 1) mk("polyline", { fill: "none", stroke: "#0F4C81", "stroke-width": 2.3, points: p1.join(" ") }, svg);
+    if (Qc >= qMin && Qc <= qMax && Ec <= eMax) {
+      mk("circle", { cx: xQ(Qc), cy: yE(Ec), r: 4.5, fill: "#B83A2D", stroke: "#FFFFFF", "stroke-width": 1.4 }, svg);
+      mk("text", { x: Math.max(L + 75, Math.min(R - 75, xQ(Qc))), y: Math.max(T0 + 16, yE(Ec) - 14), "text-anchor": "middle", fill: "#B83A2D", "font-size": 10.8, "font-weight": 600, ...halo }, svg).textContent = `Q_c: E_B = ${Ec.toFixed(2)} eV`;
+    }
+    mk("circle", { cx: xQ(1), cy: yE(0), r: 3.6, fill: "#0F4C81" }, svg);
+    mk("circle", { cx: xQ(0), cy: yE(Math.max(eMin, Math.min(eMax, dE))), r: 3.6, fill: "#575B5F" }, svg);
+    mk("text", { x: xQ(1), y: yE(0) + 18, "text-anchor": "middle", fill: "#0F4C81", "font-size": 10.8, "font-weight": 600 }, svg).textContent = "State 1";
+    mk("text", { x: L + 12, y: T0 + 14, fill: "#575B5F", "font-size": 10.8, "font-weight": 600 }, svg).textContent = "State 2";
+    mk("text", { x: (L + R) / 2, y: B + 34, "text-anchor": "middle", fill: "#111111", "font-size": 11.5, "font-weight": 600 }, svg).textContent = "Q";
+    mk("text", { x: 16, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 16 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 11.5, "font-weight": 600 }, svg).textContent = "E (eV)";
+  }
+
+  function drawT5S4() {
+    const svg = document.getElementById("t5-svg-s4"); svg.innerHTML = "";
+    const defs = mk("defs", {}, svg);
+    const mG = mk("marker", { id: "t5-ag", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, defs);
+    mk("path", { d: "M 0 1.5 L 9 5 L 0 8.5 z", fill: "#575B5F" }, mG);
+    const mB = mk("marker", { id: "t5-ab", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, defs);
+    mk("path", { d: "M 0 1.5 L 9 5 L 0 8.5 z", fill: "#0F4C81" }, mB);
+    const node = (x, y, w, h, fill, st, d, t1, t2, tc) => {
+      const a = { x, y, width: w, height: h, fill, stroke: st, "stroke-width": d ? 1.1 : 1.4, rx: 3 }; if (d) a["stroke-dasharray"] = d;
+      mk("rect", a, svg);
+      mk("text", { x: x + w / 2, y: y + 26, "text-anchor": "middle", fill: tc, "font-size": 12, "font-weight": 700 }, svg).textContent = t1;
+      mk("text", { x: x + w / 2, y: y + 44, "text-anchor": "middle", fill: "#575B5F", "font-size": 10.5 }, svg).textContent = t2;
+    };
+    const zh = lang === "zh";
+    node(14, 52, 146, 60, "#F5F5F7", "#C8CFD6", "", zh ? "1 中性穩定" : "1 Neutral stable", "(dimer)", "#111111");
+    node(300, 52, 146, 60, "#FFFFFF", "#B8C0CC", "4,3", zh ? "1′ 中性亞穩" : "1′ Metastable", "(puckered)", "#111111");
+    node(14, 202, 146, 60, "#FFFFFF", "#B8C0CC", "4,3", zh ? "2′ 帶電亞穩" : "2′ Metastable", "(transient)", "#111111");
+    node(300, 202, 146, 60, "#F2F6FA", "#0F4C81", "", zh ? "2 帶電穩定" : "2 Charged stable", "(E′ / H⁺ locked)", "#0F4C81");
+    mk("line", { x1: 166, y1: 82, x2: 294, y2: 82, stroke: "#575B5F", "stroke-width": 1.3, "marker-start": "url(#t5-ag)", "marker-end": "url(#t5-ag)" }, svg);
+    mk("text", { x: 230, y: 72, "text-anchor": "middle", fill: "#111111", "font-size": 10.8, "font-weight": 600 }, svg).textContent = zh ? "熱弛豫 Δq=0" : "Δq = 0 relax";
+    mk("text", { x: 230, y: 100, "text-anchor": "middle", fill: "#575B5F", "font-size": 10.2 }, svg).textContent = "τ₀ ~ 10⁻¹³ s";
+    mk("line", { x1: 166, y1: 232, x2: 294, y2: 232, stroke: "#575B5F", "stroke-width": 1.3, "marker-start": "url(#t5-ag)", "marker-end": "url(#t5-ag)" }, svg);
+    mk("text", { x: 230, y: 222, "text-anchor": "middle", fill: "#111111", "font-size": 10.8, "font-weight": 600 }, svg).textContent = zh ? "結構切換 Δq=0" : "Δq = 0 switch";
+    mk("text", { x: 230, y: 250, "text-anchor": "middle", fill: "#B83A2D", "font-size": 10.2, "font-weight": 600 }, svg).textContent = zh ? "高能障鎖定 Q_f" : "Locks Q_f-like";
+    mk("line", { x1: 87, y1: 116, x2: 87, y2: 198, stroke: "#0F4C81", "stroke-width": 1.5, "stroke-dasharray": "4,3", "marker-start": "url(#t5-ab)", "marker-end": "url(#t5-ab)" }, svg);
+    mk("line", { x1: 373, y1: 116, x2: 373, y2: 198, stroke: "#0F4C81", "stroke-width": 1.8, "marker-start": "url(#t5-ab)", "marker-end": "url(#t5-ab)" }, svg);
+    mk("text", { x: 96, y: 162, fill: "#0F4C81", "font-size": 10.8, "font-weight": 600 }, svg).textContent = "NMP ±e";
+    mk("text", { x: 364, y: 162, "text-anchor": "end", fill: "#0F4C81", "font-size": 10.8, "font-weight": 600 }, svg).textContent = "NMP ±e";
+    mk("text", { x: 230, y: 298, "text-anchor": "middle", fill: "#575B5F", "font-size": 10.8, "font-weight": 600 }, svg).textContent = "τ₀,c = (n_s v_th σ₀)⁻¹";
+  }
+
+  function selectTab(num) {
+    activeTab = String(num);
+    document.getElementById(`tab-${activeTab}`).checked = true;
+    for (let i = 1; i <= 5; i++) {
+      document.getElementById(`panel-${i}`).classList.toggle("active", String(i) === activeTab);
+    }
+    if (activeTab === "1") updateT1();
+    if (activeTab === "2") updateT2();
+    if (activeTab === "3") updateT3();
+    if (activeTab === "4") updateT4();
+    if (activeTab === "5") { updateT5(); updateT5CC(); drawT5S4(); }
+  }
+
+  function applyLang(nextLang) {
+    lang = nextLang === "zh" ? "zh" : "en";
+    const dict = I18N[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    document.title = dict.page_title;
+    document.getElementById("lang-en").checked = (lang === "en");
+    document.getElementById("lang-zh").checked = (lang === "zh");
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (typeof dict[k] === "string") el.textContent = dict[k];
+    });
+    updateT1(); updateT2(); updateT3(); updateT4(); updateT5(); updateT5CC(); drawT5S4();
+    selectTab(activeTab);
+  }
+
+  // Bind events
+  document.querySelectorAll('input[name="site-lang"]').forEach(el => el.addEventListener("change", () => applyLang(el.value)));
+  document.querySelectorAll('input[name="lab-tab"]').forEach(el => el.addEventListener("change", () => selectTab(el.value)));
+  document.querySelectorAll('#panel-1 input').forEach(el => { el.addEventListener("input", updateT1); el.addEventListener("change", updateT1); });
+  document.querySelectorAll('#panel-2 input').forEach(el => { el.addEventListener("input", updateT2); el.addEventListener("change", updateT2); });
+  document.querySelectorAll('#panel-3 input').forEach(el => { el.addEventListener("input", updateT3); el.addEventListener("change", updateT3); });
+  document.querySelectorAll('#panel-4 input').forEach(el => { el.addEventListener("input", updateT4); el.addEventListener("change", updateT4); });
+  document.querySelectorAll('#panel-5 input[name^="t5-"], #t5-T, #t5-EB, #t5-x, #t5-tm, #t5-t0').forEach(el => { el.addEventListener("input", updateT5); el.addEventListener("change", updateT5); });
+  document.querySelectorAll('#t5-erel, #t5-de').forEach(el => el.addEventListener("input", updateT5CC));
+  document.getElementById("t5-apply-eb").addEventListener("click", () => {
+    const Erel = parseFloat(document.getElementById("t5-erel").value);
+    const dE = parseFloat(document.getElementById("t5-de").value);
+    const Qc = (Erel - dE) / (2 * Erel), Ec = Erel * (Qc - 1) * (Qc - 1);
+    document.getElementById("t5-EB").value = Math.max(0.10, Math.min(1.60, Math.round(Ec / 0.02) * 0.02)).toFixed(2);
+    updateT5();
+    document.getElementById("panel-5").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  applyLang(lang);
+})();
+</script>
+</body>
+</html>
