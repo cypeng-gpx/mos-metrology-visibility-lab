@@ -605,9 +605,9 @@
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th data-i18n="pc_p">Parameter</th><th data-i18n="pc_r">Physical Role</th><th data-i18n="pc_e">Impact on (E_T − E_V, x_int) Window</th></tr></thead>
+          <thead><tr><th data-i18n="pc_p">Parameter</th><th data-i18n="pc_r">Physical Role</th><th data-i18n="pc_e">Impact on (x_int, E_T − E_V) Window</th></tr></thead>
           <tbody>
-            <tr><td><strong>[f_min, f_max]</strong></td><td data-i18n="t1_p1r">AC conductance frequency sweep range.</td><td data-i18n="t1_p1e">Sets the diagonal fast (right/left edge near band) and slow (upper boundary) cuts of the visibility parallelogram.</td></tr>
+            <tr><td><strong>[f_min, f_max]</strong></td><td data-i18n="t1_p1r">AC conductance frequency sweep range.</td><td data-i18n="t1_p1e">Sets the fast (band-edge side, f_max) and slow (deep-gap / outer-depth boundary, f_min) diagonal cuts of the visibility parallelogram.</td></tr>
             <tr><td><strong>p-Si / n-Si, T</strong></td><td data-i18n="t1_p2r">Majority-carrier half-gap and lattice temperature.</td><td data-i18n="t1_p2e">Midgap E_i blocks minority-carrier half-gap due to weak-inversion generation/recombination response; raising T shifts the window toward midgap.</td></tr>
             <tr><td><strong>σ_s, D_it, J_G</strong></td><td data-i18n="t1_p3r">Surface potential fluctuation, trap density, and gate leakage.</td><td data-i18n="t1_p3e">σ_s broadens and lowers peak factor f_D; q²D_it &gt; C_ox violates weak-coupling; high J_G swamps G_p/ω at f_min.</td></tr>
           </tbody>
@@ -1106,7 +1106,7 @@
       t1_cav: "Uses electron WKB decay slope as baseline; real hole barriers in p-Si differ. Weak-coupling assumes q²D_it < C_ox.",
       t1_r1: "Interface energy window", t1_r2: "Max border depth", t1_r3: "Peak factor f_D(σ_s)", t1_r4: "Parasitic audit",
       t1_th_h2: "Conductance Method Model, Parameters & Limits",
-      t1_p1r: "AC conductance frequency sweep range.", t1_p1e: "Sets the diagonal fast (edge near band) and slow (upper boundary) cuts of the visibility parallelogram.",
+      t1_p1r: "AC conductance frequency sweep range.", t1_p1e: "Sets the fast (band-edge side, f_max) and slow (deep-gap / outer-depth boundary, f_min) diagonal cuts of the visibility parallelogram.",
       t1_p2r: "Majority-carrier half-gap and lattice temperature.", t1_p2e: "Midgap E_i blocks minority-carrier half-gap due to weak-inversion generation/recombination; raising T shifts the window toward midgap.",
       t1_p3r: "Surface potential fluctuation, trap density, and gate leakage.", t1_p3e: "σ_s broadens and lowers peak factor f_D; q²D_it > C_ox violates weak-coupling; high J_G swamps G_p/ω at f_min.",
       t2_cav: "Shows first-order electrostatic wedge (0.1 eV/nm per MV/cm) and trapezoidal WKB thinning. Opposite-sign hysteresis can indicate mobile ions (+Q_m) rather than charge trapping.",
@@ -1152,8 +1152,8 @@
       t1_cav: "預設採用電子 WKB 衰減斜率；實際 p-Si 電洞位障不同。弱耦合假設 q²D_it < C_ox。",
       t1_r1: "介面能窗", t1_r2: "最大邊界陷阱深度", t1_r3: "峰值係數 f_D(σ_s)", t1_r4: "寄生遮蔽稽核",
       t1_th_h2: "電導法模型、參數與失效邊界",
-      t1_p1r: "交流電導頻率掃描範圍。", t1_p1e: "界定平行四邊形可視窗之快側（f_max）與慢側／上界（f_min）斜截線。",
-      t1_p2r: "多數載子半能隙與溫度。", t1_p2e: "中隙 E_i 以上受弱反轉少數載子響應遮蔽；升溫將能窗推向中隙。",
+      t1_p1r: "交流電導頻率掃描範圍。", t1_p1e: "界定平行四邊形可視窗之快側（近能帶邊，f_max）與慢側／最大深度界（f_min）斜截線。",
+      t1_p2r: "多數載子半能隙與溫度。", t1_p2e: "中隙 E_i 跨至少數載子半能隙受弱反轉響應遮蔽；升溫將能窗推向中隙。",
       t1_p3r: "表面電位漲落、態密度與漏電。", t1_p3e: "σ_s 展寬並壓低峰值 f_D；q²D_it > C_ox 破壞弱耦合；高 J_G 淹沒低頻電導峰。",
       t2_cav: "含一階靜電楔形（每 MV/cm 對應 0.1 eV/nm）與梯形 WKB 位障縮減。若遲滯方向相反須懷疑可動離子（+Q_m）。",
       t2_r1: "活性邊界殼層", t2_r2: "有效時間 t_eff", t2_r3: "殼層中點權重", t2_r4: "估算 ΔV_FB,hys",
@@ -1285,20 +1285,20 @@
       parS.textContent = lang === "zh" ? "弱耦合與低漏電" : "Low J_G, valid C_ox";
     }
 
-    // Draw SVG (x: 0..Eg, y: 0..2.5 nm)
+    // Draw SVG (x: 0..2.5 nm, y: 0..Eg)
     const svg = document.getElementById("t1-svg"); svg.innerHTML = "";
     const L = 58, R = 656, T0 = 24, B = 266, W = R - L, H = B - T0;
-    const xPx = e => L + (e / Eg) * W;
-    const yPx = x => B - (x / 2.5) * H;
+    const xPx = x => L + (x / 2.5) * W;
+    const yPx = e => B - (e / Eg) * H;
     const defs = mk("defs", {}, svg);
     mk("rect", { x: L, y: T0, width: W, height: H }, mk("clipPath", { id: "t1-clip" }, defs));
     const g = mk("g", { "clip-path": "url(#t1-clip)" }, svg);
 
     // Minority-carrier blind half-gap
     if (sub === "p") {
-      mk("rect", { x: xPx(Ei), y: T0, width: R - xPx(Ei), height: H, fill: "#FAF2F1" }, g);
+      mk("rect", { x: L, y: T0, width: W, height: yPx(Ei) - T0, fill: "#FAF2F1" }, g);
     } else {
-      mk("rect", { x: L, y: T0, width: xPx(Ei) - L, height: H, fill: "#FAF2F1" }, g);
+      mk("rect", { x: L, y: yPx(Ei), width: W, height: B - yPx(Ei), fill: "#FAF2F1" }, g);
     }
     // Visible conductance parallelogram
     const pPts = [];
@@ -1311,16 +1311,18 @@
       if (hi - lo > 0.002) pPts.push({ xv, lo, hi });
     }
     if (pPts.length > 1) {
-      const poly = pPts.map(p => `${xPx(p.lo).toFixed(1)},${yPx(p.xv).toFixed(1)}`).concat(
-        [...pPts].reverse().map(p => `${xPx(p.hi).toFixed(1)},${yPx(p.xv).toFixed(1)}`)
+      const poly = pPts.map(p => `${xPx(p.xv).toFixed(1)},${yPx(p.lo).toFixed(1)}`).concat(
+        [...pPts].reverse().map(p => `${xPx(p.xv).toFixed(1)},${yPx(p.hi).toFixed(1)}`)
       );
       mk("polygon", { points: poly.join(" "), fill: "#F2F6FA", stroke: "#0F4C81", "stroke-width": 1.8 }, g);
     }
     // Grid & IL line
-    for (const yv of [0.5, 1.0, 1.5, 2.0, 2.5]) mk("line", { x1: L, y1: yPx(yv), x2: R, y2: yPx(yv), stroke: "#ECEFF2", "stroke-width": 1 }, g);
+    for (const ev of [0.2, 0.4, 0.6, 0.8, 1.0]) {
+      if (ev < Eg) mk("line", { x1: L, y1: yPx(ev), x2: R, y2: yPx(ev), stroke: "#ECEFF2", "stroke-width": 1 }, g);
+    }
     if (mat === "bilayer") {
-      mk("line", { x1: L, y1: yPx(0.8), x2: R, y2: yPx(0.8), stroke: "#8C98A4", "stroke-width": 1, "stroke-dasharray": "3,3" }, g);
-      mk("text", { x: R - 6, y: yPx(0.8) - 5, "text-anchor": "end", fill: "#575B5F", "font-size": 10.5, ...halo }, svg).textContent = "t_IL = 0.8 nm";
+      mk("line", { x1: xPx(0.8), y1: T0, x2: xPx(0.8), y2: B, stroke: "#8C98A4", "stroke-width": 1, "stroke-dasharray": "3,3" }, g);
+      mk("text", { x: xPx(0.8) + 5, y: T0 + 14, "text-anchor": "start", fill: "#575B5F", "font-size": 10.5, ...halo }, svg).textContent = "t_IL = 0.8 nm";
     }
     // f_min and f_max diagonal lines
     const fLine = (lt, col, dash) => {
@@ -1328,28 +1330,28 @@
       for (let i = 0; i <= 80; i++) {
         const xv = (i / 80) * 2.5;
         const ev = etAt(lt, xv);
-        if (ev >= 0 && ev <= Eg) pts.push(`${xPx(ev).toFixed(1)},${yPx(xv).toFixed(1)}`);
+        if (ev >= 0 && ev <= Eg) pts.push(`${xPx(xv).toFixed(1)},${yPx(ev).toFixed(1)}`);
       }
       if (pts.length > 1) mk("polyline", { fill: "none", stroke: col, "stroke-width": 1.6, "stroke-dasharray": dash, points: pts.join(" ") }, g);
     };
     fLine(logTauFast, "#2C3136", "4,3");
     fLine(logTauSlow, "#0F4C81", "");
-    mk("line", { x1: xPx(Ei), y1: T0, x2: xPx(Ei), y2: B, stroke: "#B83A2D", "stroke-width": 1.4, "stroke-dasharray": "5,3" }, g);
+    mk("line", { x1: L, y1: yPx(Ei), x2: R, y2: yPx(Ei), stroke: "#B83A2D", "stroke-width": 1.4, "stroke-dasharray": "5,3" }, g);
 
     // Labels
-    mk("text", { x: sub === "p" ? (xPx(Ei) + R) / 2 : (L + xPx(Ei)) / 2, y: T0 + 26, "text-anchor": "middle", fill: "#B83A2D", "font-size": 11, "font-weight": 600, ...halo }, svg).textContent = lang === "zh" ? "弱反轉／少數載子遮蔽" : "Minority-carrier masked";
-    mk("text", { x: xPx(Ei) + (sub === "p" ? -6 : 6), y: B - 8, "text-anchor": sub === "p" ? "end" : "start", fill: "#B83A2D", "font-size": 10.5, "font-weight": 600, ...halo }, svg).textContent = `E_i = ${Ei.toFixed(2)} eV`;
+    mk("text", { x: R - 10, y: sub === "p" ? T0 + 22 : B - 12, "text-anchor": "end", fill: "#B83A2D", "font-size": 11, "font-weight": 600, ...halo }, svg).textContent = lang === "zh" ? "弱反轉／少數載子遮蔽" : "Minority-carrier masked";
+    mk("text", { x: R - 10, y: sub === "p" ? yPx(Ei) - 6 : yPx(Ei) + 14, "text-anchor": "end", fill: "#B83A2D", "font-size": 10.5, "font-weight": 600, ...halo }, svg).textContent = `E_i = ${Ei.toFixed(2)} eV`;
     if (pPts.length > 4) {
-      const mid = pPts[Math.floor(pPts.length * 0.45)];
-      mk("text", { x: xPx((mid.lo + mid.hi) / 2), y: yPx(mid.xv), "text-anchor": "middle", fill: "#0F4C81", "font-size": 11, "font-weight": 700, ...halo }, svg).textContent = lang === "zh" ? "可視電導峰窗" : "Visible Gₚ/ω";
+      const mid = pPts[Math.floor(pPts.length * 0.40)];
+      mk("text", { x: Math.max(L + 52, xPx(mid.xv)), y: yPx((mid.lo + mid.hi) / 2) + 4, "text-anchor": "middle", fill: "#0F4C81", "font-size": 11, "font-weight": 700, ...halo }, svg).textContent = lang === "zh" ? "可視電導峰窗" : "Visible Gₚ/ω";
     }
     // Axes
     mk("line", { x1: L, y1: B, x2: R, y2: B, stroke: "#111111", "stroke-width": 1.2 }, svg);
     mk("line", { x1: L, y1: B, x2: L, y2: T0, stroke: "#111111", "stroke-width": 1.2 }, svg);
-    for (let e = 0; e <= Eg + 0.01; e += 0.2) mk("text", { x: xPx(e), y: B + 17, "text-anchor": "middle", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = e.toFixed(1);
-    for (const yv of [0, 0.5, 1.0, 1.5, 2.0, 2.5]) mk("text", { x: L - 8, y: yPx(yv) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = yv.toFixed(1);
-    mk("text", { x: (L + R) / 2, y: B + 40, "text-anchor": "middle", fill: "#111111", "font-size": 12.2, "font-weight": 600 }, svg).textContent = `E_T − E_V (eV)  [E_g = ${Eg.toFixed(2)} eV]`;
-    mk("text", { x: 18, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 18 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 12.2, "font-weight": 600 }, svg).textContent = lang === "zh" ? "距 Si 介面深度 x_int (nm)" : "Depth from Si x_int (nm)";
+    for (const xv of [0, 0.5, 1.0, 1.5, 2.0, 2.5]) mk("text", { x: xPx(xv), y: B + 17, "text-anchor": "middle", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = xv.toFixed(1);
+    for (let e = 0; e <= Eg + 0.01; e += 0.2) mk("text", { x: L - 8, y: yPx(e) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 11.5 }, svg).textContent = e.toFixed(1);
+    mk("text", { x: (L + R) / 2, y: B + 40, "text-anchor": "middle", fill: "#111111", "font-size": 12.2, "font-weight": 600 }, svg).textContent = lang === "zh" ? "距 Si 介面深度 x_int (nm)" : "Depth from Si x_int (nm)";
+    mk("text", { x: 18, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 18 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 12.2, "font-weight": 600 }, svg).textContent = `E_T − E_V (eV)  [E_g = ${Eg.toFixed(2)} eV]`;
 
     document.getElementById("t1-leg").innerHTML =
       `<span class="legend-item"><span class="swatch-box" style="background:#F2F6FA; border-color:#0F4C81;"></span>${lang === "zh" ? "可視平行四邊形" : "Visible Gₚ/ω window"}</span>` +
