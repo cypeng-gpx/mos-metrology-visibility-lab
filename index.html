@@ -560,19 +560,15 @@
           <input type="range" id="t1-T" min="200" max="450" step="5" value="300">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t1-sig"><span>log₁₀(<span class="var">σ</span><sub>0</sub>/cm²)</span><span class="control-val" id="t1-val-sig">−15.0</span></label>
+          <label class="control-head" for="t1-sig"><span>Cross-section <span class="var">σ</span></span><span class="control-val" id="t1-val-sig">r = 1.8 Å (1.0E-15 cm²)</span></label>
           <input type="range" id="t1-sig" min="-17" max="-13" step="0.25" value="-15">
-        </div>
-        <div class="control-row">
-          <label class="control-head" for="t1-eb"><span>NMP barrier <span class="var">E<sub>B</sub></span></span><span class="control-val" id="t1-val-eb">0.00 eV</span></label>
-          <input type="range" id="t1-eb" min="0" max="0.60" step="0.02" value="0">
         </div>
         <div class="control-row">
           <label class="control-head" for="t1-ss"><span>Potential fluc. <span class="var">σ<sub>s</sub></span></span><span class="control-val" id="t1-val-ss">1.5 kT/q</span></label>
           <input type="range" id="t1-ss" min="0" max="4" step="0.25" value="1.5">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t1-dit"><span>log₁₀(<span class="var">D<sub>it</sub></span>)</span><span class="control-val" id="t1-val-dit">11.0</span></label>
+          <label class="control-head" for="t1-dit"><span>Trap density <span class="var">D<sub>it</sub></span></span><span class="control-val" id="t1-val-dit">1.0E11 cm⁻²eV⁻¹</span></label>
           <input type="range" id="t1-dit" min="9" max="14" step="0.25" value="11">
         </div>
         <div class="control-row">
@@ -580,10 +576,10 @@
           <input type="range" id="t1-eot" min="0.8" max="5.0" step="0.1" value="1.5">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t1-jg"><span>Leakage log₁₀(<span class="var">J<sub>G</sub></span>/A·cm⁻²)</span><span class="control-val" id="t1-val-jg">−5.0</span></label>
+          <label class="control-head" for="t1-jg"><span>Leakage <span class="var">J<sub>G</sub></span></span><span class="control-val" id="t1-val-jg">1.0E-5 A/cm²</span></label>
           <input type="range" id="t1-jg" min="-8" max="0" step="0.5" value="-5">
         </div>
-        <p class="wb-caveat" data-i18n="t1_cav">Uses electron WKB decay slope as baseline; real hole barriers in p-Si differ. Weak-coupling assumes q²D_it &lt; C_ox.</p>
+        <p class="wb-caveat" data-i18n="t1_cav">Original SRH + elastic WKB conductance model (Nicollian &amp; Brews; no NMP barrier, see Tab 5). Uses electron WKB slope as baseline; weak-coupling assumes q²D_it &lt; C_ox.</p>
       </div>
 
       <div class="wb-stage">
@@ -601,7 +597,7 @@
     <div class="section-band">
       <h2 data-i18n="t1_th_h2">Conductance Method Model, Parameters &amp; Limits</h2>
       <div class="eq">
-        <span class="var">τ</span>(<span class="var">E<sub>T</sub>, x</span><sub>int</sub>) = (<span class="var">σ</span><sub>0</sub><span class="var">v</span><sub>th</sub><span class="var">N</span><sub>maj</sub>)⁻¹ exp[(Δ<span class="var">E</span><sub>maj</sub> + <span class="var">E<sub>B</sub></span>)/(<span class="var">k<sub>B</sub>T</span>)] exp(2<span class="var">κx</span><sub>int</sub>), &nbsp;&nbsp; <span class="var">ωτ</span><sub>peak</sub> ≈ 1.98
+        <span class="var">τ</span>(<span class="var">E<sub>T</sub>, x</span><sub>int</sub>) = (<span class="var">σv</span><sub>th</sub><span class="var">N</span><sub>maj</sub>)⁻¹ exp[Δ<span class="var">E</span><sub>maj</sub>/(<span class="var">k<sub>B</sub>T</span>)] exp(2<span class="var">κx</span><sub>int</sub>), &nbsp;&nbsp; <span class="var">ωτ</span><sub>peak</sub> ≈ 1.98
       </div>
       <div class="table-wrap">
         <table>
@@ -653,18 +649,14 @@
           <input type="range" id="t2-hold" min="0" max="100" step="1" value="1">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t2-T"><span><span class="var">T</span></span><span class="control-val" id="t2-val-T">300 K</span></label>
-          <input type="range" id="t2-T" min="200" max="450" step="5" value="300">
+          <label class="control-head" for="t2-t0"><span>Interface time <span class="var">τ</span><sub>0</sub></span><span class="control-val" id="t2-val-t0">10 ps</span></label>
+          <input type="range" id="t2-t0" min="-13" max="-8" step="0.25" value="-11">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t2-eb"><span>NMP barrier <span class="var">E<sub>B</sub></span></span><span class="control-val" id="t2-val-eb">0.40 eV</span></label>
-          <input type="range" id="t2-eb" min="0" max="1.0" step="0.05" value="0.40">
-        </div>
-        <div class="control-row">
-          <label class="control-head" for="t2-nbt"><span>Border trap log₁₀(<span class="var">N<sub>bt</sub></span>/cm⁻³)</span><span class="control-val" id="t2-val-nbt">18.5</span></label>
+          <label class="control-head" for="t2-nbt"><span>Border trap <span class="var">N<sub>bt</sub></span></span><span class="control-val" id="t2-val-nbt">3.2E18 cm⁻³</span></label>
           <input type="range" id="t2-nbt" min="17" max="20" step="0.25" value="18.5">
         </div>
-        <p class="wb-caveat" data-i18n="t2_cav">Shows first-order electrostatic wedge (0.1 eV/nm per MV/cm) and trapezoidal WKB thinning. Opposite-sign hysteresis can indicate mobile ions (+Q_m) rather than charge trapping.</p>
+        <p class="wb-caveat" data-i18n="t2_cav">Original Heiman-Warfield / Fleetwood athermal elastic-tunneling model (no NMP barrier; see Tab 5) with first-order electrostatic wedge (0.1 eV/nm per MV/cm). Opposite-sign hysteresis indicates mobile ions (+Q_m).</p>
       </div>
 
       <div class="wb-stage">
@@ -682,14 +674,14 @@
     <div class="section-band">
       <h2 data-i18n="t2_th_h2">C-V Hysteresis Electrostatic Wedge &amp; Border-Trap Shell</h2>
       <div class="eq">
-        <span class="var">E</span><sub>lo</sub>(<span class="var">x</span>) = 0.1<span class="var">F</span><sub>min</sub><span class="var">x</span>, &nbsp;&nbsp; <span class="var">E</span><sub>hi</sub>(<span class="var">x</span>) = <span class="var">E<sub>g</sub></span> + 0.1<span class="var">F</span><sub>max</sub><span class="var">x</span>, &nbsp;&nbsp; Δ<span class="var">V</span><sub>FB,hys</sub> = (<span class="var">qN<sub>bt</sub></span>/<span class="var">ε</span><sub>ox</sub>) ∫<sub><span class="var">x</span>min</sub><sup><span class="var">x</span>max</sup> (<span class="var">t</span><sub>ox</sub> − <span class="var">x</span>) d<span class="var">x</span>
+        <span class="var">τ</span>(<span class="var">x</span>) = <span class="var">τ</span><sub>0</sub> exp(2<span class="var">κ</span><sub>eff</sub><span class="var">x</span>), &nbsp;&nbsp; <span class="var">E</span><sub>lo</sub>(<span class="var">x</span>) = 0.1<span class="var">F</span><sub>min</sub><span class="var">x</span>, &nbsp;&nbsp; <span class="var">E</span><sub>hi</sub>(<span class="var">x</span>) = <span class="var">E<sub>g</sub></span> + 0.1<span class="var">F</span><sub>max</sub><span class="var">x</span>, &nbsp;&nbsp; Δ<span class="var">V</span><sub>FB,hys</sub> = (<span class="var">qN<sub>bt</sub></span>/<span class="var">ε</span><sub>ox</sub>) ∫<sub><span class="var">x</span>min</sub><sup><span class="var">x</span>max</sup> (<span class="var">t</span><sub>ox</sub> − <span class="var">x</span>) d<span class="var">x</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead><tr><th data-i18n="pc_p">Parameter</th><th data-i18n="pc_r">Physical Role</th><th data-i18n="pc_e">Impact on (x_int, E_T,0) Map</th></tr></thead>
           <tbody>
             <tr><td><strong>[F_min, F_max]</strong></td><td data-i18n="t2_p1r">Oxide electric-field sweep span.</td><td data-i18n="t2_p1e">Opens the electrostatic wedge; states outside never cross E_F and produce zero hysteresis regardless of τ.</td></tr>
-            <tr><td><strong>r, t_hold, E_B</strong></td><td data-i18n="t2_p2r">Voltage ramp rate, turnaround hold, and NMP barrier.</td><td data-i18n="t2_p2e">Controls t_eff = ΔV_G/r + t_hold and shifts the finite-thickness border-trap shell [x_min, x_max].</td></tr>
+            <tr><td><strong>r, t_hold, τ₀</strong></td><td data-i18n="t2_p2r">Voltage ramp rate, turnaround hold, and interface tunneling time τ₀.</td><td data-i18n="t2_p2e">Controls t_eff = ΔV_G/r + t_hold and shifts the elastic-tunneling shell [x_min, x_max] (athermal; thermally activated hysteresis requires NMP in Tab 5).</td></tr>
             <tr><td><strong>t_ox, N_bt</strong></td><td data-i18n="t2_p3r">Oxide thickness and volumetric border-trap density.</td><td data-i18n="t2_p3e">Charges near the gate lose electrostatic leverage via (1 − x/t_ox).</td></tr>
           </tbody>
         </table>
@@ -725,11 +717,11 @@
           <input type="range" id="t3-tsw" min="-1" max="2" step="0.25" value="1">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t3-dit"><span>Peak log₁₀(<span class="var">D<sub>it</sub></span>/cm⁻²eV⁻¹)</span><span class="control-val" id="t3-val-dit">12.0</span></label>
+          <label class="control-head" for="t3-dit"><span>Peak <span class="var">D<sub>it</sub></span></span><span class="control-val" id="t3-val-dit">1.0E12 cm⁻²eV⁻¹</span></label>
           <input type="range" id="t3-dit" min="10" max="13.5" step="0.1" value="12">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t3-na"><span>Doping log₁₀(<span class="var">N<sub>A</sub></span>/cm⁻³)</span><span class="control-val" id="t3-val-na">17.0</span></label>
+          <label class="control-head" for="t3-na"><span>Doping <span class="var">N<sub>A</sub></span></span><span class="control-val" id="t3-val-na">1.0E17 cm⁻³</span></label>
           <input type="range" id="t3-na" min="15" max="18" step="0.25" value="17">
         </div>
         <div class="control-row">
@@ -737,11 +729,11 @@
           <input type="range" id="t3-eot" min="0.8" max="5.0" step="0.1" value="1.5">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t3-tau"><span>Test defect log₁₀(<span class="var">τ</span>/s)</span><span class="control-val" id="t3-val-tau">−7.0</span></label>
+          <label class="control-head" for="t3-tau"><span>Test defect <span class="var">τ</span></span><span class="control-val" id="t3-val-tau">100 ns</span></label>
           <input type="range" id="t3-tau" min="-9" max="3" step="0.2" value="-7">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t3-jg"><span>Leakage log₁₀(<span class="var">J<sub>G</sub></span>/A·cm⁻²)</span><span class="control-val" id="t3-val-jg">−6.0</span></label>
+          <label class="control-head" for="t3-jg"><span>Leakage <span class="var">J<sub>G</sub></span></span><span class="control-val" id="t3-val-jg">1.0E-6 A/cm²</span></label>
           <input type="range" id="t3-jg" min="-8" max="0" step="0.5" value="-6">
         </div>
         <p class="wb-caveat" data-i18n="t3_cav">High-Low Berglund extraction assumes zero C_it at f_HF and full equilibrium at f_LF. Fast peaked D_it(E) produces an upward hump, not smooth stretch-out.</p>
@@ -827,15 +819,11 @@
           <input type="range" id="t4-T" min="200" max="450" step="5" value="300">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t4-sig"><span>log₁₀(<span class="var">σ<sub>n,p</sub></span>/cm²)</span><span class="control-val" id="t4-val-sig">−15.0</span></label>
+          <label class="control-head" for="t4-sig"><span>Cross-section <span class="var">σ<sub>n,p</sub></span></span><span class="control-val" id="t4-val-sig">r = 1.8 Å (1.0E-15 cm²)</span></label>
           <input type="range" id="t4-sig" min="-17" max="-14" step="0.25" value="-15">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t4-eb"><span>NMP barrier <span class="var">E<sub>B</sub></span></span><span class="control-val" id="t4-val-eb">0.00 eV</span></label>
-          <input type="range" id="t4-eb" min="0" max="0.60" step="0.02" value="0">
-        </div>
-        <div class="control-row">
-          <label class="control-head" for="t4-dit"><span>log₁₀(<span class="var">D<sub>it</sub></span>)</span><span class="control-val" id="t4-val-dit">11.0</span></label>
+          <label class="control-head" for="t4-dit"><span>Trap density <span class="var">D<sub>it</sub></span></span><span class="control-val" id="t4-val-dit">1.0E11 cm⁻²eV⁻¹</span></label>
           <input type="range" id="t4-dit" min="9" max="13" step="0.25" value="11">
         </div>
         <div class="control-row">
@@ -843,9 +831,10 @@
           <input type="range" id="t4-L" min="-1" max="1.3" step="0.1" value="0">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t4-jg"><span>Leakage log₁₀(<span class="var">J<sub>G</sub></span>/A·cm⁻²)</span><span class="control-val" id="t4-val-jg">−6.0</span></label>
+          <label class="control-head" for="t4-jg"><span>Leakage <span class="var">J<sub>G</sub></span></span><span class="control-val" id="t4-val-jg">1.0E-6 A/cm²</span></label>
           <input type="range" id="t4-jg" min="-8" max="-1" step="0.5" value="-6">
         </div>
+        <p class="wb-caveat" data-i18n="t4_cav">Original Groeseneken SRH emission + Paulsen-White elastic WKB capture model (no NMP thermal barrier; see Tab 5).</p>
       </div>
 
       <div class="wb-stage">
@@ -1048,9 +1037,23 @@
     if (sec >= 1e-3 && sec < 0.1) return `${(sec * 1e3).toFixed(0)} ms`;
     if (sec >= 1e-6 && sec < 1e-3) return `${(sec * 1e6).toFixed(0)} µs`;
     if (sec >= 1e-9 && sec < 1e-6) return `${(sec * 1e9).toFixed(0)} ns`;
+    if (sec >= 1e-12 && sec < 1e-9) return `${(sec * 1e12).toFixed(sec < 1e-11 ? 1 : 0)} ps`;
     const e = Math.floor(Math.log10(sec));
     const m = sec / Math.pow(10, e);
     return `${m.toFixed(1)}×10${toSup(String(e))} s`;
+  }
+  function fmtSci(val, unit) {
+    if (!Number.isFinite(val) || val === 0) return `0${unit ? " " + unit : ""}`;
+    const e = Math.floor(Math.log10(Math.abs(val)) + 1e-9);
+    let m = val / Math.pow(10, e);
+    let exp = e;
+    if (m >= 9.95) { m = 1.0; exp += 1; }
+    return `${m.toFixed(1)}E${exp}${unit ? " " + unit : ""}`;
+  }
+  function fmtSigma(sigCm2) {
+    const rA = Math.sqrt(sigCm2 / Math.PI) * 1e8;
+    const rStr = rA >= 10 ? `${(rA / 10).toFixed(2)} nm` : `${rA.toFixed(rA >= 1 ? 1 : 2)} Å`;
+    return `r = ${rStr} (${fmtSci(sigCm2, "cm²")})`;
   }
   function fmtDimless(x) {
     if (!Number.isFinite(x) || x > 1e30) return `>10${toSup("30")}`;
@@ -1103,17 +1106,17 @@
       tab1: "1. Conductance (Gₚ/ω)", tab2: "2. C-V Hysteresis", tab3: "3. C-V Hump & Stretch-out", tab4: "4. Charge Pumping", tab5: "5. NMP Kinetics Lab",
       lbl_sub: "Substrate type", lbl_diel: "Dielectric (WKB slope)",
       pc_p: "Parameter", pc_r: "Physical Role", pc_e: "Impact on Visibility",
-      t1_cav: "Uses electron WKB decay slope as baseline; real hole barriers in p-Si differ. Weak-coupling assumes q²D_it < C_ox.",
+      t1_cav: "Original SRH + elastic WKB conductance model (Nicollian & Brews; no NMP barrier, see Tab 5). Uses electron WKB slope as baseline; weak-coupling assumes q²D_it < C_ox.",
       t1_r1: "Interface energy window", t1_r2: "Max border depth", t1_r3: "Peak factor f_D(σ_s)", t1_r4: "Parasitic audit",
       t1_th_h2: "Conductance Method Model, Parameters & Limits",
       t1_p1r: "AC conductance frequency sweep range.", t1_p1e: "Sets the fast (band-edge side, f_max) and slow (deep-gap / outer-depth boundary, f_min) diagonal cuts of the visibility parallelogram.",
       t1_p2r: "Majority-carrier half-gap and lattice temperature.", t1_p2e: "Midgap E_i blocks minority-carrier half-gap due to weak-inversion generation/recombination; raising T shifts the window toward midgap.",
       t1_p3r: "Surface potential fluctuation, trap density, and gate leakage.", t1_p3e: "σ_s broadens and lowers peak factor f_D; q²D_it > C_ox violates weak-coupling; high J_G swamps G_p/ω at f_min.",
-      t2_cav: "Shows first-order electrostatic wedge (0.1 eV/nm per MV/cm) and trapezoidal WKB thinning. Opposite-sign hysteresis can indicate mobile ions (+Q_m) rather than charge trapping.",
+      t2_cav: "Original Heiman-Warfield / Fleetwood athermal elastic-tunneling model (no NMP barrier; see Tab 5) with first-order electrostatic wedge (0.1 eV/nm per MV/cm). Opposite-sign hysteresis indicates mobile ions (+Q_m).",
       t2_r1: "Active border shell", t2_r2: "Effective t_eff", t2_r3: "Mid-shell weight", t2_r4: "Est. ΔV_FB,hys",
       t2_th_h2: "C-V Hysteresis Electrostatic Wedge & Border-Trap Shell",
       t2_p1r: "Oxide electric-field sweep span.", t2_p1e: "Opens the electrostatic wedge; states outside never cross E_F and produce zero hysteresis regardless of τ.",
-      t2_p2r: "Voltage ramp rate, turnaround hold, and NMP barrier.", t2_p2e: "Controls t_eff = ΔV_G/r + t_hold and shifts the finite-thickness border-trap shell [x_min, x_max].",
+      t2_p2r: "Voltage ramp rate, turnaround hold, and interface tunneling time τ₀.", t2_p2e: "Controls t_eff = ΔV_G/r + t_hold and shifts the elastic-tunneling shell [x_min, x_max] (athermal; thermally activated hysteresis requires NMP in Tab 5).",
       t2_p3r: "Oxide thickness and volumetric border-trap density.", t2_p3e: "Charges near the gate lose electrostatic leverage via (1 − x/t_ox).",
       t3_shape: "D_it(E) spectral shape", t3_pk: "Peaked Gaussian", t3_fl: "Flat uniform", t3_fhf: "HF probe frequency f_HF",
       t3_cav: "High-Low Berglund extraction assumes zero C_it at f_HF and full equilibrium at f_LF. Fast peaked D_it(E) produces an upward hump, not smooth stretch-out.",
@@ -1123,6 +1126,7 @@
       t3_r1r: "HF ignores C_it; DC equilibrates.", t3_r1e: "Ideal High-Low & Terman window; peaked D_it creates flat ledge/kink, not upward peak.",
       t3_r2r: "Fast states follow HF AC probe.", t3_r2e: "Upward C-V hump when C_it(ω)/C_D ≥ 0.3; High-Low underestimates D_it.",
       t3_r3r: "Uniform fast response across gap.", t3_r3e: "Smooth upward shift / stretch-out with no localized hump.",
+      t4_cav: "Original Groeseneken SRH emission + Paulsen-White elastic WKB capture model (no NMP thermal barrier; see Tab 5).",
       t4_r1: "Energy window ΔE_CP", t4_r2: "Capture depth x_max", t4_r3: "Est. I_CP / (W·L)", t4_r4: "Artifact audit",
       t4_th_h2: "Groeseneken Charge Pumping Model & Limits",
       t4_p1r: "Pulse rise and fall times.", t4_p1e: "Shortening t_r / t_f expands the energy window toward band edges; lengthening narrows it.",
@@ -1149,17 +1153,17 @@
       tab1: "1. 電導法 (Gₚ/ω)", tab2: "2. C-V 遲滯", tab3: "3. Hump 與 Stretch-out", tab4: "4. Charge Pumping", tab5: "5. NMP 動力學實驗室",
       lbl_sub: "基板摻雜型別", lbl_diel: "介電層（WKB 衰減斜率）",
       pc_p: "參數", pc_r: "物理作用", pc_e: "對可視窗之影響",
-      t1_cav: "預設採用電子 WKB 衰減斜率；實際 p-Si 電洞位障不同。弱耦合假設 q²D_it < C_ox。",
+      t1_cav: "原始 SRH 與彈性 WKB 電導法模型（Nicollian & Brews；無 NMP 熱能障，詳見分頁 5）。預設採電子 WKB 斜率；弱耦合假設 q²D_it < C_ox。",
       t1_r1: "介面能窗", t1_r2: "最大邊界陷阱深度", t1_r3: "峰值係數 f_D(σ_s)", t1_r4: "寄生遮蔽稽核",
       t1_th_h2: "電導法模型、參數與失效邊界",
       t1_p1r: "交流電導頻率掃描範圍。", t1_p1e: "界定平行四邊形可視窗之快側（近能帶邊，f_max）與慢側／最大深度界（f_min）斜截線。",
       t1_p2r: "多數載子半能隙與溫度。", t1_p2e: "中隙 E_i 跨至少數載子半能隙受弱反轉響應遮蔽；升溫將能窗推向中隙。",
       t1_p3r: "表面電位漲落、態密度與漏電。", t1_p3e: "σ_s 展寬並壓低峰值 f_D；q²D_it > C_ox 破壞弱耦合；高 J_G 淹沒低頻電導峰。",
-      t2_cav: "含一階靜電楔形（每 MV/cm 對應 0.1 eV/nm）與梯形 WKB 位障縮減。若遲滯方向相反須懷疑可動離子（+Q_m）。",
+      t2_cav: "原始 Heiman-Warfield／Fleetwood 無熱活化彈性穿隧模型（無 NMP 能障，詳見分頁 5），含一階靜電楔形（每 MV/cm 對應 0.1 eV/nm）。若遲滯反向須懷疑可動離子（+Q_m）。",
       t2_r1: "活性邊界殼層", t2_r2: "有效時間 t_eff", t2_r3: "殼層中點權重", t2_r4: "估算 ΔV_FB,hys",
       t2_th_h2: "C-V 遲滯靜電楔形與邊界陷阱殼層",
       t2_p1r: "氧化層電場掃描範圍。", t2_p1e: "張開靜電楔形；楔形外陷阱全程未跨越 E_F，無論 τ 多快皆零遲滯。",
-      t2_p2r: "掃描速率、轉折停留時間與 NMP 能障。", t2_p2e: "決定 t_eff = ΔV_G/r + t_hold 並平移有限厚度殼層 [x_min, x_max]。",
+      t2_p2r: "電壓掃速、轉折停留時間與介面穿隧時間常數 τ₀。", t2_p2e: "決定 t_eff = ΔV_G/r + t_hold 並平移彈性穿隧殼層 [x_min, x_max]（無熱活化；熱活化遲滯見分頁 5 NMP）。",
       t2_p3r: "氧化層厚度與體陷阱密度。", t2_p3e: "越貼近閘極，靜電槓桿權重 (1 − x/t_ox) 趨近零而不可見。",
       t3_shape: "D_it(E) 能譜形狀", t3_pk: "尖峰高斯分佈", t3_fl: "均勻平坦分佈", t3_fhf: "高頻量測頻率 f_HF",
       t3_cav: "High-Low Berglund 假設 f_HF 下 C_it = 0 且 f_LF 下完全平衡。快尖峰 D_it(E) 會產生向上凸峰，而非平滑 stretch-out。",
@@ -1169,6 +1173,7 @@
       t3_r1r: "HF 忽略 C_it；DC 完全平衡。", t3_r1e: "理想 High-Low／Terman 窗；尖峰 D_it 僅產生水平平臺，無凸峰。",
       t3_r2r: "快態跟隨 HF AC 訊號。", t3_r2e: "C_it(ω)/C_D ≥ 0.3 時出現向上凸峰；High-Low 系統性低估 D_it。",
       t3_r3r: "全能隙均勻快速響應。", t3_r3e: "平滑上移／stretch-out，無局域凸峰。",
+      t4_cav: "原始 Groeseneken SRH 發射與 Paulsen-White 彈性 WKB 捕獲模型（無 NMP 熱能障，詳見分頁 5）。",
       t4_r1: "能量視窗 ΔE_CP", t4_r2: "捕獲深度 x_max", t4_r3: "估算 I_CP / (W·L)", t4_r4: "偽影稽核",
       t4_th_h2: "Groeseneken Charge Pumping 模型與限制",
       t4_p1r: "脈衝上升與下降時間。", t4_p1e: "縮短 t_r / t_f 使能量窗向能帶邊緣擴張；拉長則向中隙收縮。",
@@ -1219,8 +1224,7 @@
     const fmin = Math.pow(10, logFmin);
     const fmax = Math.pow(10, logFmax);
     const T = parseFloat(document.getElementById("t1-T").value);
-    const logSig = parseFloat(document.getElementById("t1-sig").value);
-    const EB = parseFloat(document.getElementById("t1-eb").value);
+    const sig = Math.pow(10, parseFloat(document.getElementById("t1-sig").value));
     const ss = parseFloat(document.getElementById("t1-ss").value);
     const dit = Math.pow(10, parseFloat(document.getElementById("t1-dit").value));
     const eot = parseFloat(document.getElementById("t1-eot").value);
@@ -1229,22 +1233,21 @@
     document.getElementById("t1-val-fmin").textContent = fmtFreq(fmin);
     document.getElementById("t1-val-fmax").textContent = fmtFreq(fmax);
     document.getElementById("t1-val-T").textContent = `${T.toFixed(0)} K`;
-    document.getElementById("t1-val-sig").textContent = `${logSig >= 0 ? "+" : "−"}${Math.abs(logSig).toFixed(2)}`;
-    document.getElementById("t1-val-eb").textContent = `${EB.toFixed(2)} eV`;
+    document.getElementById("t1-val-sig").textContent = fmtSigma(sig);
     document.getElementById("t1-val-ss").textContent = `${ss.toFixed(2)} kT/q`;
-    document.getElementById("t1-val-dit").textContent = parseFloat(document.getElementById("t1-dit").value).toFixed(2);
+    document.getElementById("t1-val-dit").textContent = fmtSci(dit, "cm⁻²eV⁻¹");
     document.getElementById("t1-val-eot").textContent = `${eot.toFixed(1)} nm`;
-    document.getElementById("t1-val-jg").textContent = `−${Math.abs(parseFloat(document.getElementById("t1-jg").value)).toFixed(1)}`;
+    document.getElementById("t1-val-jg").textContent = fmtSci(jg, "A/cm²");
 
     const { Eg, Nc, Nv, vth, Ei } = siProps(T);
     const Nmaj = sub === "p" ? Nv : Nc;
     const decE = kB * T * Math.LN10;
-    const logTau0 = -Math.log10(Math.pow(10, logSig) * vth * Nmaj);
+    const logTau0 = -Math.log10(sig * vth * Nmaj);
     const logTauFast = Math.log10(1.98 / (2 * Math.PI * fmax));
     const logTauSlow = Math.log10(1.98 / (2 * Math.PI * fmin));
 
     // Majority energy distance from band edge for a given logTau and depth x
-    const dEAt = (logTau, x) => (logTau - logTau0 - wkbDec(mat, x)) * decE - EB;
+    const dEAt = (logTau, x) => (logTau - logTau0 - wkbDec(mat, x)) * decE;
     const etAt = (logTau, x) => sub === "p" ? dEAt(logTau, x) : (Eg - dEAt(logTau, x));
 
     // Interface window & max depth on majority side
@@ -1253,7 +1256,7 @@
     const loE = sub === "p" ? Math.max(0, Math.min(Ei, etAt(logTauFast, 0))) : Math.max(Ei, Math.min(Eg, etAt(logTauSlow, 0)));
     const hiE = sub === "p" ? Math.max(0, Math.min(Ei, etAt(logTauSlow, 0))) : Math.max(Ei, Math.min(Eg, etAt(logTauFast, 0)));
     const spanE = Math.max(0, hiE - loE);
-    const dMax = logTauSlow - logTau0 - EB / decE;
+    const dMax = logTauSlow - logTau0;
     const xMax = Math.max(0, Math.min(2.5, xFromDec(mat, dMax)));
 
     const fD = 0.402 / Math.sqrt(1 + 0.45 * ss * ss);
@@ -1370,8 +1373,8 @@
     const fmax = Math.max(fmin + 1, parseFloat(document.getElementById("t2-fmax").value));
     const rate = Math.pow(10, parseFloat(document.getElementById("t2-rate").value));
     const thold = parseFloat(document.getElementById("t2-hold").value);
-    const T = parseFloat(document.getElementById("t2-T").value);
-    const EB = parseFloat(document.getElementById("t2-eb").value);
+    const logT0 = parseFloat(document.getElementById("t2-t0").value);
+    const tau0 = Math.pow(10, logT0);
     const logNbt = parseFloat(document.getElementById("t2-nbt").value);
     const Nbt = Math.pow(10, logNbt);
 
@@ -1380,14 +1383,12 @@
     document.getElementById("t2-val-fmax").textContent = `+${fmax.toFixed(1)} MV/cm`;
     document.getElementById("t2-val-rate").textContent = `${rate >= 1 ? rate.toFixed(1) : rate.toFixed(2)} V/s`;
     document.getElementById("t2-val-hold").textContent = `${thold.toFixed(0)} s`;
-    document.getElementById("t2-val-T").textContent = `${T.toFixed(0)} K`;
-    document.getElementById("t2-val-eb").textContent = `${EB.toFixed(2)} eV`;
-    document.getElementById("t2-val-nbt").textContent = logNbt.toFixed(2);
+    document.getElementById("t2-val-t0").textContent = fmtTime(tau0);
+    document.getElementById("t2-val-nbt").textContent = fmtSci(Nbt, "cm⁻³");
 
-    const { Eg } = siProps(T);
+    const { Eg } = siProps(300);
     const dVg = 0.1 * (fmax - fmin) * tox; // V
     const tEff = dVg / rate + thold;
-    const decE = kB * T * Math.LN10;
     const fMid = 0.5 * (Math.abs(fmin) + Math.abs(fmax));
     const phiB = mat === "hfo2" ? 1.5 : 3.1;
     const epsOx = (mat === "hfo2" ? 20 : (mat === "sio2" ? 3.9 : 12)) * eps0;
@@ -1397,7 +1398,7 @@
       const thin = Math.sqrt(Math.max(0.15, 1 - (0.1 * Fabs * x) / (2 * phiB)));
       return wkbDec(mat, x) * thin;
     }
-    const baseLogTau = -11 + EB / decE; // representative MOS capture prefactor 1e-11 s
+    const baseLogTau = logT0; // Heiman-Warfield elastic tunneling prefactor (athermal)
     const targetLo = Math.log10(0.217 * tEff);
     const targetHi = Math.log10(31.6 * tEff);
     let xMin = tox, xMax = 0;
@@ -1500,11 +1501,11 @@
     document.getElementById("t3-val-fhf").textContent = fmtFreq(fHF);
     document.getElementById("t3-val-flf").textContent = fmtFreq(fLF);
     document.getElementById("t3-val-tsw").textContent = fmtTime(tSw);
-    document.getElementById("t3-val-dit").textContent = parseFloat(document.getElementById("t3-dit").value).toFixed(1);
-    document.getElementById("t3-val-na").textContent = parseFloat(document.getElementById("t3-na").value).toFixed(2);
+    document.getElementById("t3-val-dit").textContent = fmtSci(ditPk, "cm⁻²eV⁻¹");
+    document.getElementById("t3-val-na").textContent = fmtSci(Na, "cm⁻³");
     document.getElementById("t3-val-eot").textContent = `${eot.toFixed(1)} nm`;
-    document.getElementById("t3-val-tau").textContent = `${logTauTest >= 0 ? "+" : "−"}${Math.abs(logTauTest).toFixed(1)}`;
-    document.getElementById("t3-val-jg").textContent = `−${Math.abs(parseFloat(document.getElementById("t3-jg").value)).toFixed(1)}`;
+    document.getElementById("t3-val-tau").textContent = fmtTime(Math.pow(10, logTauTest));
+    document.getElementById("t3-val-jg").textContent = fmtSci(jg, "A/cm²");
 
     const { ni } = siProps(300);
     const epsSi = 11.7 * eps0;
@@ -1667,7 +1668,6 @@
     const vtf = parseFloat(document.getElementById("t4-vtf").value);
     const T = parseFloat(document.getElementById("t4-T").value);
     const sig = Math.pow(10, parseFloat(document.getElementById("t4-sig").value));
-    const EB = parseFloat(document.getElementById("t4-eb").value);
     const dit = Math.pow(10, parseFloat(document.getElementById("t4-dit").value));
     const L_um = Math.pow(10, parseFloat(document.getElementById("t4-L").value));
     const jg = Math.pow(10, parseFloat(document.getElementById("t4-jg").value));
@@ -1678,11 +1678,10 @@
     document.getElementById("t4-val-dvg").textContent = `${dVg.toFixed(1)} V`;
     document.getElementById("t4-val-vtf").textContent = `${vtf.toFixed(1)} V`;
     document.getElementById("t4-val-T").textContent = `${T.toFixed(0)} K`;
-    document.getElementById("t4-val-sig").textContent = `−${Math.abs(parseFloat(document.getElementById("t4-sig").value)).toFixed(2)}`;
-    document.getElementById("t4-val-eb").textContent = `${EB.toFixed(2)} eV`;
-    document.getElementById("t4-val-dit").textContent = parseFloat(document.getElementById("t4-dit").value).toFixed(2);
+    document.getElementById("t4-val-sig").textContent = fmtSigma(sig);
+    document.getElementById("t4-val-dit").textContent = fmtSci(dit, "cm⁻²eV⁻¹");
     document.getElementById("t4-val-L").textContent = `${L_um.toFixed(L_um < 1 ? 2 : 1)} µm`;
-    document.getElementById("t4-val-jg").textContent = `−${Math.abs(parseFloat(document.getElementById("t4-jg").value)).toFixed(1)}`;
+    document.getElementById("t4-val-jg").textContent = fmtSci(jg, "A/cm²");
 
     const { Eg, Nc, Nv, vth } = siProps(T);
     const alpha = Math.min(0.9, vtf / dVg);
@@ -1693,7 +1692,7 @@
     const rawPlat = 0.5 / fcp - 0.5 * (tr + tf);
     const pulseOverlap = rawPlat <= 0;
     const tPlat = pulseOverlap ? 0 : Math.max(1e-9, rawPlat);
-    const dCap = pulseOverlap ? -Infinity : Math.log10(1e19 * vth * sig * tPlat) - EB / decE;
+    const dCap = pulseOverlap ? -Infinity : Math.log10(1e19 * vth * sig * tPlat);
     const xMax = pulseOverlap ? 0 : Math.max(0, Math.min(2.5, xFromDec(mat, dCap)));
     const eH0 = eH(0), eE0 = eE(0);
     const dECP = Math.max(0, eE0 - eH0);
