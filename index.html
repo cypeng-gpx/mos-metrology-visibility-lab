@@ -563,31 +563,15 @@
           <label class="control-head" for="t1-sig"><span>Cross-section <span class="var">σ</span></span><span class="control-val" id="t1-val-sig">r = 1.8 Å (1.0E-15 cm²)</span></label>
           <input type="range" id="t1-sig" min="-17" max="-13" step="0.25" value="-15">
         </div>
-        <div class="control-row">
-          <label class="control-head" for="t1-ss"><span>Potential fluc. <span class="var">σ<sub>s</sub></span></span><span class="control-val" id="t1-val-ss">1.5 kT/q</span></label>
-          <input type="range" id="t1-ss" min="0" max="4" step="0.25" value="1.5">
-        </div>
-        <div class="control-row">
-          <label class="control-head" for="t1-dit"><span>Trap density <span class="var">D<sub>it</sub></span></span><span class="control-val" id="t1-val-dit">1.0E11 cm⁻²eV⁻¹</span></label>
-          <input type="range" id="t1-dit" min="9" max="14" step="0.25" value="11">
-        </div>
-        <div class="control-row">
-          <label class="control-head" for="t1-eot"><span>EOT</span><span class="control-val" id="t1-val-eot">1.5 nm</span></label>
-          <input type="range" id="t1-eot" min="0.8" max="5.0" step="0.1" value="1.5">
-        </div>
-        <div class="control-row">
-          <label class="control-head" for="t1-jg"><span>Leakage <span class="var">J<sub>G</sub></span></span><span class="control-val" id="t1-val-jg">1.0E-5 A/cm²</span></label>
-          <input type="range" id="t1-jg" min="-8" max="0" step="0.5" value="-5">
-        </div>
-        <p class="wb-caveat" data-i18n="t1_cav">Original SRH + elastic WKB conductance model (Nicollian &amp; Brews; no NMP barrier, see Tab 5). Uses electron WKB slope as baseline; weak-coupling assumes q²D_it &lt; C_ox.</p>
+        <p class="wb-caveat" data-i18n="t1_cav">Original SRH + elastic WKB visibility window (Nicollian &amp; Brews; no NMP barrier, see Tab 5). Uses electron WKB slope as baseline; real hole barriers in p-Si differ.</p>
       </div>
 
       <div class="wb-stage">
         <div class="readout-strip">
           <div><div class="readout-label" data-i18n="t1_r1">Interface energy window</div><div class="readout-value accent" id="t1-o-ew">--</div><div class="readout-sub" id="t1-o-ew-s">--</div></div>
           <div><div class="readout-label" data-i18n="t1_r2">Max border depth</div><div class="readout-value" id="t1-o-xd">--</div><div class="readout-sub" id="t1-o-xd-s">--</div></div>
-          <div><div class="readout-label" data-i18n="t1_r3">Peak factor f_D(σ_s)</div><div class="readout-value" id="t1-o-fd">--</div><div class="readout-sub" id="t1-o-fd-s">--</div></div>
-          <div><div class="readout-label" data-i18n="t1_r4">Parasitic audit</div><div class="readout-value" id="t1-o-par">--</div><div class="readout-sub" id="t1-o-par-s">--</div></div>
+          <div><div class="readout-label" data-i18n="t1_r3">Interface prefactor τ₀</div><div class="readout-value" id="t1-o-fd">--</div><div class="readout-sub" id="t1-o-fd-s">(σ·v_th·N_maj)⁻¹</div></div>
+          <div><div class="readout-label" data-i18n="t1_r4">Probe τ window</div><div class="readout-value" id="t1-o-par">--</div><div class="readout-sub" id="t1-o-par-s">ωτ_peak ≈ 1.98</div></div>
         </div>
         <svg id="t1-svg" class="plot-svg" viewBox="0 0 680 320" aria-label="Conductance method visibility map"></svg>
         <div class="legend-row" id="t1-leg"></div>
@@ -605,7 +589,7 @@
           <tbody>
             <tr><td><strong>[f_min, f_max]</strong></td><td data-i18n="t1_p1r">AC conductance frequency sweep range.</td><td data-i18n="t1_p1e">Sets the fast (band-edge side, f_max) and slow (deep-gap / outer-depth boundary, f_min) diagonal cuts of the visibility parallelogram.</td></tr>
             <tr><td><strong>p-Si / n-Si, T</strong></td><td data-i18n="t1_p2r">Majority-carrier half-gap and lattice temperature.</td><td data-i18n="t1_p2e">Midgap E_i blocks minority-carrier half-gap due to weak-inversion generation/recombination response; raising T shifts the window toward midgap.</td></tr>
-            <tr><td><strong>σ_s, D_it, J_G</strong></td><td data-i18n="t1_p3r">Surface potential fluctuation, trap density, and gate leakage.</td><td data-i18n="t1_p3e">σ_s broadens and lowers peak factor f_D; q²D_it &gt; C_ox violates weak-coupling; high J_G swamps G_p/ω at f_min.</td></tr>
+            <tr><td><strong>σ (and practical limits)</strong></td><td data-i18n="t1_p3r">Capture cross-section σ; practical extraction limits.</td><td data-i18n="t1_p3e">Larger σ accelerates τ and shifts the window toward E_i and deeper x_int. In practice, σ_s broadens peaks, q²D_it &gt; C_ox breaks weak-coupling, and thin-oxide J_G masks f_min.</td></tr>
           </tbody>
         </table>
       </div>
@@ -650,7 +634,7 @@
         </div>
         <div class="control-row">
           <label class="control-head" for="t2-t0"><span>Interface time <span class="var">τ</span><sub>0</sub></span><span class="control-val" id="t2-val-t0">10 ps</span></label>
-          <input type="range" id="t2-t0" min="-13" max="-8" step="0.25" value="-11">
+          <input type="range" id="t2-t0" min="-13" max="-2" step="0.25" value="-11">
         </div>
         <div class="control-row">
           <label class="control-head" for="t2-nbt"><span>Border trap <span class="var">N<sub>bt</sub></span></span><span class="control-val" id="t2-val-nbt">3.2E18 cm⁻³</span></label>
@@ -725,18 +709,10 @@
           <input type="range" id="t3-na" min="15" max="18" step="0.25" value="17">
         </div>
         <div class="control-row">
-          <label class="control-head" for="t3-eot"><span>EOT</span><span class="control-val" id="t3-val-eot">1.5 nm</span></label>
-          <input type="range" id="t3-eot" min="0.8" max="5.0" step="0.1" value="1.5">
-        </div>
-        <div class="control-row">
           <label class="control-head" for="t3-tau"><span>Test defect <span class="var">τ</span></span><span class="control-val" id="t3-val-tau">100 ns</span></label>
           <input type="range" id="t3-tau" min="-9" max="3" step="0.2" value="-7">
         </div>
-        <div class="control-row">
-          <label class="control-head" for="t3-jg"><span>Leakage <span class="var">J<sub>G</sub></span></span><span class="control-val" id="t3-val-jg">1.0E-6 A/cm²</span></label>
-          <input type="range" id="t3-jg" min="-8" max="0" step="0.5" value="-6">
-        </div>
-        <p class="wb-caveat" data-i18n="t3_cav">High-Low Berglund extraction assumes zero C_it at f_HF and full equilibrium at f_LF. Fast peaked D_it(E) produces an upward hump, not smooth stretch-out.</p>
+        <p class="wb-caveat" data-i18n="t3_cav">Original Terman (1962) / Berglund (1966) assumptions: zero C_it at f_HF and full equilibrium at f_LF. Fast peaked D_it(E) produces an upward hump; modern thin-oxide QS C-V additionally fails if J_G ≥ C_ox·dV/dt (Kuhn 1970).</p>
       </div>
 
       <div class="wb-stage">
@@ -744,7 +720,7 @@
           <div><div class="readout-label" data-i18n="t3_r1">q²D_it / C_D ratio</div><div class="readout-value accent" id="t3-o-rat">--</div><div class="readout-sub" id="t3-o-cd">--</div></div>
           <div><div class="readout-label" data-i18n="t3_r2">High-Low validity</div><div class="readout-value" id="t3-o-hl">--</div><div class="readout-sub" id="t3-o-hl-s">--</div></div>
           <div><div class="readout-label" data-i18n="t3_r3">C-V morphology</div><div class="readout-value verm" id="t3-o-morph">--</div><div class="readout-sub" id="t3-o-morph-s">--</div></div>
-          <div><div class="readout-label" data-i18n="t3_r4">QS leakage check</div><div class="readout-value" id="t3-o-qs">--</div><div class="readout-sub" id="t3-o-qs-s">--</div></div>
+          <div><div class="readout-label" data-i18n="t3_r4">HF response fraction</div><div class="readout-value" id="t3-o-qs">--</div><div class="readout-sub" id="t3-o-qs-s">C_it(ω_HF) / C_it(0)</div></div>
         </div>
         <div class="pair-svg-grid">
           <div>
@@ -830,10 +806,6 @@
           <label class="control-head" for="t4-L"><span>Channel length <span class="var">L</span></span><span class="control-val" id="t4-val-L">1.0 µm</span></label>
           <input type="range" id="t4-L" min="-1" max="1.3" step="0.1" value="0">
         </div>
-        <div class="control-row">
-          <label class="control-head" for="t4-jg"><span>Leakage <span class="var">J<sub>G</sub></span></span><span class="control-val" id="t4-val-jg">1.0E-6 A/cm²</span></label>
-          <input type="range" id="t4-jg" min="-8" max="-1" step="0.5" value="-6">
-        </div>
         <p class="wb-caveat" data-i18n="t4_cav">Original Groeseneken SRH emission + Paulsen-White elastic WKB capture model (no NMP thermal barrier; see Tab 5).</p>
       </div>
 
@@ -860,7 +832,7 @@
           <tbody>
             <tr><td><strong>t_r, t_f</strong></td><td data-i18n="t4_p1r">Pulse rise and fall times.</td><td data-i18n="t4_p1e">Shortening t_r / t_f expands the energy window toward band edges; lengthening narrows it.</td></tr>
             <tr><td><strong>f_CP</strong></td><td data-i18n="t4_p2r">Pulse repetition frequency.</td><td data-i18n="t4_p2e">Controls plateau dwell time and lowers/raises the upper tunneling capture ceiling x_max.</td></tr>
-            <tr><td><strong>L, J_G</strong></td><td data-i18n="t4_p3r">Channel length and gate leakage.</td><td data-i18n="t4_p3e">Long L introduces geometric current if transit time exceeds min(t_r, t_f); thin-oxide J_G masks I_CP.</td></tr>
+            <tr><td><strong>L</strong></td><td data-i18n="t4_p3r">Channel length (geometric current limit).</td><td data-i18n="t4_p3e">Long L introduces geometric current if carrier transit time exceeds min(t_r, t_f) (Groeseneken 1984). Modern ultrathin-oxide J_G masking is outside the original thick-oxide model.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1106,12 +1078,12 @@
       tab1: "1. Conductance (Gₚ/ω)", tab2: "2. C-V Hysteresis", tab3: "3. C-V Hump & Stretch-out", tab4: "4. Charge Pumping", tab5: "5. NMP Kinetics Lab",
       lbl_sub: "Substrate type", lbl_diel: "Dielectric (WKB slope)",
       pc_p: "Parameter", pc_r: "Physical Role", pc_e: "Impact on Visibility",
-      t1_cav: "Original SRH + elastic WKB conductance model (Nicollian & Brews; no NMP barrier, see Tab 5). Uses electron WKB slope as baseline; weak-coupling assumes q²D_it < C_ox.",
-      t1_r1: "Interface energy window", t1_r2: "Max border depth", t1_r3: "Peak factor f_D(σ_s)", t1_r4: "Parasitic audit",
+      t1_cav: "Original SRH + elastic WKB visibility window (Nicollian & Brews; no NMP barrier, see Tab 5). Uses electron WKB slope as baseline; real hole barriers in p-Si differ.",
+      t1_r1: "Interface energy window", t1_r2: "Max border depth", t1_r3: "Interface prefactor τ₀", t1_r4: "Probe τ window",
       t1_th_h2: "Conductance Method Model, Parameters & Limits",
       t1_p1r: "AC conductance frequency sweep range.", t1_p1e: "Sets the fast (band-edge side, f_max) and slow (deep-gap / outer-depth boundary, f_min) diagonal cuts of the visibility parallelogram.",
       t1_p2r: "Majority-carrier half-gap and lattice temperature.", t1_p2e: "Midgap E_i blocks minority-carrier half-gap due to weak-inversion generation/recombination; raising T shifts the window toward midgap.",
-      t1_p3r: "Surface potential fluctuation, trap density, and gate leakage.", t1_p3e: "σ_s broadens and lowers peak factor f_D; q²D_it > C_ox violates weak-coupling; high J_G swamps G_p/ω at f_min.",
+      t1_p3r: "Capture cross-section σ; practical extraction limits.", t1_p3e: "Larger σ accelerates τ and shifts the window toward E_i and deeper x_int. In practice, σ_s broadens peaks, q²D_it > C_ox breaks weak-coupling, and thin-oxide J_G masks f_min.",
       t2_cav: "Original Heiman-Warfield / Fleetwood athermal elastic-tunneling model (no NMP barrier; see Tab 5) with first-order electrostatic wedge (0.1 eV/nm per MV/cm). Opposite-sign hysteresis indicates mobile ions (+Q_m).",
       t2_r1: "Active border shell", t2_r2: "Effective t_eff", t2_r3: "Mid-shell weight", t2_r4: "Est. ΔV_FB,hys",
       t2_th_h2: "C-V Hysteresis Electrostatic Wedge & Border-Trap Shell",
@@ -1119,8 +1091,8 @@
       t2_p2r: "Voltage ramp rate, turnaround hold, and interface tunneling time τ₀.", t2_p2e: "Controls t_eff = ΔV_G/r + t_hold and shifts the elastic-tunneling shell [x_min, x_max] (athermal; thermally activated hysteresis requires NMP in Tab 5).",
       t2_p3r: "Oxide thickness and volumetric border-trap density.", t2_p3e: "Charges near the gate lose electrostatic leverage via (1 − x/t_ox).",
       t3_shape: "D_it(E) spectral shape", t3_pk: "Peaked Gaussian", t3_fl: "Flat uniform", t3_fhf: "HF probe frequency f_HF",
-      t3_cav: "High-Low Berglund extraction assumes zero C_it at f_HF and full equilibrium at f_LF. Fast peaked D_it(E) produces an upward hump, not smooth stretch-out.",
-      t3_r1: "q²D_it / C_D ratio", t3_r2: "High-Low validity", t3_r3: "C-V morphology", t3_r4: "QS leakage check",
+      t3_cav: "Original Terman (1962) / Berglund (1966) assumptions: zero C_it at f_HF and full equilibrium at f_LF. Fast peaked D_it(E) produces an upward hump; modern thin-oxide QS C-V additionally fails if J_G ≥ C_ox·dV/dt (Kuhn 1970).",
+      t3_r1: "q²D_it / C_D ratio", t3_r2: "High-Low validity", t3_r3: "C-V morphology", t3_r4: "HF response fraction",
       t3_pa: "A. Method Validity Window (E_T − E_V vs. τ)", t3_pb: "B. Hump vs. Stretch-out Phase Map",
       t3_th_h2: "Terman, High-Low Berglund & C-V Hump Criteria",
       t3_r1r: "HF ignores C_it; DC equilibrates.", t3_r1e: "Ideal High-Low & Terman window; peaked D_it creates flat ledge/kink, not upward peak.",
@@ -1131,7 +1103,7 @@
       t4_th_h2: "Groeseneken Charge Pumping Model & Limits",
       t4_p1r: "Pulse rise and fall times.", t4_p1e: "Shortening t_r / t_f expands the energy window toward band edges; lengthening narrows it.",
       t4_p2r: "Pulse repetition frequency.", t4_p2e: "Controls plateau dwell time and lowers/raises the upper tunneling capture ceiling x_max.",
-      t4_p3r: "Channel length and gate leakage.", t4_p3e: "Long L introduces geometric current if transit time exceeds min(t_r, t_f); thin-oxide J_G masks I_CP.",
+      t4_p3r: "Channel length (geometric current limit).", t4_p3e: "Long L introduces geometric current if carrier transit time exceeds min(t_r, t_f) (Groeseneken 1984). Modern ultrathin-oxide J_G masking is outside the original thick-oxide model.",
       t5_lbl_mat: "Electron tunneling model (zero-field WKB)", t5_lbl_win: "DC / transient freeze threshold",
       t5_win_std: "Standard (−0.66/+1.5)", t5_win_hi: "High-sensitivity (−0.66/+2.5)",
       t5_lbl_fac: "AC probe frequency f (1/ω)", t5_fac_off: "Off", t5_fac_on: "On (1 Hz–10 MHz)", t5_lbl_thm: "Thermal model",
@@ -1153,12 +1125,12 @@
       tab1: "1. 電導法 (Gₚ/ω)", tab2: "2. C-V 遲滯", tab3: "3. Hump 與 Stretch-out", tab4: "4. Charge Pumping", tab5: "5. NMP 動力學實驗室",
       lbl_sub: "基板摻雜型別", lbl_diel: "介電層（WKB 衰減斜率）",
       pc_p: "參數", pc_r: "物理作用", pc_e: "對可視窗之影響",
-      t1_cav: "原始 SRH 與彈性 WKB 電導法模型（Nicollian & Brews；無 NMP 熱能障，詳見分頁 5）。預設採電子 WKB 斜率；弱耦合假設 q²D_it < C_ox。",
-      t1_r1: "介面能窗", t1_r2: "最大邊界陷阱深度", t1_r3: "峰值係數 f_D(σ_s)", t1_r4: "寄生遮蔽稽核",
+      t1_cav: "原始 SRH 與彈性 WKB 可視窗模型（Nicollian & Brews；無 NMP 熱能障，詳見分頁 5）。預設採電子 WKB 斜率；實際 p-Si 電洞位障不同。",
+      t1_r1: "介面能窗", t1_r2: "最大邊界陷阱深度", t1_r3: "介面時間常數 τ₀", t1_r4: "可測 τ 視窗",
       t1_th_h2: "電導法模型、參數與失效邊界",
       t1_p1r: "交流電導頻率掃描範圍。", t1_p1e: "界定平行四邊形可視窗之快側（近能帶邊，f_max）與慢側／最大深度界（f_min）斜截線。",
       t1_p2r: "多數載子半能隙與溫度。", t1_p2e: "中隙 E_i 跨至少數載子半能隙受弱反轉響應遮蔽；升溫將能窗推向中隙。",
-      t1_p3r: "表面電位漲落、態密度與漏電。", t1_p3e: "σ_s 展寬並壓低峰值 f_D；q²D_it > C_ox 破壞弱耦合；高 J_G 淹沒低頻電導峰。",
+      t1_p3r: "載子捕獲截面 σ 與實務量測限制。", t1_p3e: "增大 σ 縮短 τ 並將視窗推向 E_i 與更深 x_int。實務上 σ_s 展寬峰形、q²D_it > C_ox 破壞弱耦合、超薄氧化層 J_G 遮蔽 f_min。",
       t2_cav: "原始 Heiman-Warfield／Fleetwood 無熱活化彈性穿隧模型（無 NMP 能障，詳見分頁 5），含一階靜電楔形（每 MV/cm 對應 0.1 eV/nm）。若遲滯反向須懷疑可動離子（+Q_m）。",
       t2_r1: "活性邊界殼層", t2_r2: "有效時間 t_eff", t2_r3: "殼層中點權重", t2_r4: "估算 ΔV_FB,hys",
       t2_th_h2: "C-V 遲滯靜電楔形與邊界陷阱殼層",
@@ -1166,8 +1138,8 @@
       t2_p2r: "電壓掃速、轉折停留時間與介面穿隧時間常數 τ₀。", t2_p2e: "決定 t_eff = ΔV_G/r + t_hold 並平移彈性穿隧殼層 [x_min, x_max]（無熱活化；熱活化遲滯見分頁 5 NMP）。",
       t2_p3r: "氧化層厚度與體陷阱密度。", t2_p3e: "越貼近閘極，靜電槓桿權重 (1 − x/t_ox) 趨近零而不可見。",
       t3_shape: "D_it(E) 能譜形狀", t3_pk: "尖峰高斯分佈", t3_fl: "均勻平坦分佈", t3_fhf: "高頻量測頻率 f_HF",
-      t3_cav: "High-Low Berglund 假設 f_HF 下 C_it = 0 且 f_LF 下完全平衡。快尖峰 D_it(E) 會產生向上凸峰，而非平滑 stretch-out。",
-      t3_r1: "q²D_it / C_D 比值", t3_r2: "High-Low 有效性", t3_r3: "C-V 曲線形態", t3_r4: "QS 漏電檢核",
+      t3_cav: "原始 Terman (1962)／Berglund (1966) 假設 f_HF 下 C_it = 0 且 f_LF 下完全平衡。快尖峰 D_it(E) 產生向上凸峰；現代薄氧化層準靜態 C-V 另受 J_G ≥ C_ox·dV/dt 限制（Kuhn 1970）。",
+      t3_r1: "q²D_it / C_D 比值", t3_r2: "High-Low 有效性", t3_r3: "C-V 曲線形態", t3_r4: "高頻響應比例",
       t3_pa: "A. 手法有效窗（E_T − E_V 對 τ）", t3_pb: "B. Hump 對 Stretch-out 相圖",
       t3_th_h2: "Terman、High-Low Berglund 與 C-V Hump 判準",
       t3_r1r: "HF 忽略 C_it；DC 完全平衡。", t3_r1e: "理想 High-Low／Terman 窗；尖峰 D_it 僅產生水平平臺，無凸峰。",
@@ -1178,7 +1150,7 @@
       t4_th_h2: "Groeseneken Charge Pumping 模型與限制",
       t4_p1r: "脈衝上升與下降時間。", t4_p1e: "縮短 t_r / t_f 使能量窗向能帶邊緣擴張；拉長則向中隙收縮。",
       t4_p2r: "脈衝重複頻率。", t4_p2e: "決定駐留時間並升降上方穿隧捕獲天花板 x_max。",
-      t4_p3r: "通道長度與閘漏電。", t4_p3e: "長 L 若載子渡越時間大於 min(t_r, t_f) 會產生幾何電流；薄氧化層 J_G 遮蔽 I_CP。",
+      t4_p3r: "通道長度（幾何電流限制）。", t4_p3e: "長 L 若載子渡越時間大於 min(t_r, t_f) 會產生幾何電流偽影（Groeseneken 1984）。超薄氧化層 J_G 遮蔽屬現代薄閘極延伸限制。",
       t5_lbl_mat: "導帶電子穿隧模型（零場 WKB）", t5_lbl_win: "直流／時域凍結門檻",
       t5_win_std: "常規 (−0.66/+1.5)", t5_win_hi: "高靈敏度 (−0.66/+2.5)",
       t5_lbl_fac: "交流小訊號頻率 f (1/ω)", t5_fac_off: "關閉", t5_fac_on: "開啟 (1 Hz–10 MHz)", t5_lbl_thm: "熱模型",
@@ -1225,19 +1197,11 @@
     const fmax = Math.pow(10, logFmax);
     const T = parseFloat(document.getElementById("t1-T").value);
     const sig = Math.pow(10, parseFloat(document.getElementById("t1-sig").value));
-    const ss = parseFloat(document.getElementById("t1-ss").value);
-    const dit = Math.pow(10, parseFloat(document.getElementById("t1-dit").value));
-    const eot = parseFloat(document.getElementById("t1-eot").value);
-    const jg = Math.pow(10, parseFloat(document.getElementById("t1-jg").value));
 
     document.getElementById("t1-val-fmin").textContent = fmtFreq(fmin);
     document.getElementById("t1-val-fmax").textContent = fmtFreq(fmax);
     document.getElementById("t1-val-T").textContent = `${T.toFixed(0)} K`;
     document.getElementById("t1-val-sig").textContent = fmtSigma(sig);
-    document.getElementById("t1-val-ss").textContent = `${ss.toFixed(2)} kT/q`;
-    document.getElementById("t1-val-dit").textContent = fmtSci(dit, "cm⁻²eV⁻¹");
-    document.getElementById("t1-val-eot").textContent = `${eot.toFixed(1)} nm`;
-    document.getElementById("t1-val-jg").textContent = fmtSci(jg, "A/cm²");
 
     const { Eg, Nc, Nv, vth, Ei } = siProps(T);
     const Nmaj = sub === "p" ? Nv : Nc;
@@ -1259,34 +1223,17 @@
     const dMax = logTauSlow - logTau0;
     const xMax = Math.max(0, Math.min(2.5, xFromDec(mat, dMax)));
 
-    const fD = 0.402 / Math.sqrt(1 + 0.45 * ss * ss);
-    const Cox = (3.9 * eps0) / (eot * 1e-7);
-    const q2Dit = qEl * dit;
-    const weakRatio = q2Dit / Cox;
-    const GpPeak = 2 * Math.PI * fmin * qEl * dit * fD; // S/cm^2
-    const GpLeak = jg / 0.5; // approximate differential conductance at 0.5 V
-
     document.getElementById("t1-o-ew").textContent = `${loE.toFixed(2)}–${hiE.toFixed(2)} eV`;
     document.getElementById("t1-o-ew-s").textContent = `ΔE = ${spanE.toFixed(2)} eV`;
     document.getElementById("t1-o-xd").textContent = `${xMax.toFixed(2)} nm`;
     document.getElementById("t1-o-xd-s").textContent = mat === "bilayer" ? "t_IL = 0.8 nm" : (mat === "sio2" ? "SiO₂ 5.08" : "HfO₂ 2.25");
-    document.getElementById("t1-o-fd").textContent = fD.toFixed(3);
-    document.getElementById("t1-o-fd-s").textContent = `q²D_it/C_ox = ${weakRatio.toFixed(2)}`;
+    document.getElementById("t1-o-fd").textContent = fmtTime(Math.pow(10, logTau0));
+    document.getElementById("t1-o-fd-s").textContent = "(σ·v_th·N_maj)⁻¹";
     const parEl = document.getElementById("t1-o-par");
     const parS = document.getElementById("t1-o-par-s");
-    if (GpLeak > 0.2 * GpPeak) {
-      parEl.textContent = lang === "zh" ? "低頻漏電遮蔽" : "Leakage masked";
-      parEl.className = "readout-value verm";
-      parS.textContent = lang === "zh" ? "J_G 淹沒 f_min 峰" : "J_G swamps f_min";
-    } else if (weakRatio > 1.0) {
-      parEl.textContent = lang === "zh" ? "弱耦合失效" : "Weak-coupling fail";
-      parEl.className = "readout-value verm";
-      parS.textContent = "q²D_it > C_ox";
-    } else {
-      parEl.textContent = lang === "zh" ? "有效窗口" : "Valid extraction";
-      parEl.className = "readout-value accent";
-      parS.textContent = lang === "zh" ? "弱耦合與低漏電" : "Low J_G, valid C_ox";
-    }
+    parEl.textContent = `${fmtTime(1.98 / (2 * Math.PI * fmax))}–${fmtTime(1.98 / (2 * Math.PI * fmin))}`;
+    parEl.className = "readout-value";
+    parS.textContent = "ωτ_peak ≈ 1.98";
 
     // Draw SVG (x: 0..2.5 nm, y: 0..Eg)
     const svg = document.getElementById("t1-svg"); svg.innerHTML = "";
@@ -1494,30 +1441,24 @@
     const tSw = Math.pow(10, parseFloat(document.getElementById("t3-tsw").value));
     const ditPk = Math.pow(10, parseFloat(document.getElementById("t3-dit").value));
     const Na = Math.pow(10, parseFloat(document.getElementById("t3-na").value));
-    const eot = parseFloat(document.getElementById("t3-eot").value);
     const logTauTest = parseFloat(document.getElementById("t3-tau").value);
-    const jg = Math.pow(10, parseFloat(document.getElementById("t3-jg").value));
 
     document.getElementById("t3-val-fhf").textContent = fmtFreq(fHF);
     document.getElementById("t3-val-flf").textContent = fmtFreq(fLF);
     document.getElementById("t3-val-tsw").textContent = fmtTime(tSw);
     document.getElementById("t3-val-dit").textContent = fmtSci(ditPk, "cm⁻²eV⁻¹");
     document.getElementById("t3-val-na").textContent = fmtSci(Na, "cm⁻³");
-    document.getElementById("t3-val-eot").textContent = `${eot.toFixed(1)} nm`;
     document.getElementById("t3-val-tau").textContent = fmtTime(Math.pow(10, logTauTest));
-    document.getElementById("t3-val-jg").textContent = fmtSci(jg, "A/cm²");
 
     const { ni } = siProps(300);
     const epsSi = 11.7 * eps0;
     const phiF = kB * 300 * Math.log(Na / ni);
     const Wd = Math.sqrt((2 * epsSi * Math.max(0.1, phiF)) / (qEl * Na));
     const CD = epsSi / Wd; // F/cm^2
-    const Cox = (3.9 * eps0) / (eot * 1e-7);
     const ratio = (qEl * ditPk) / CD;
     const wtHF = 2 * Math.PI * fHF * Math.pow(10, logTauTest);
     const citFrac = 1 / (1 + wtHF * wtHF);
     const citOverCD = ratio * citFrac;
-    const jDisp = Cox * (1.0 / tSw); // A/cm^2 assuming 1 V sweep
 
     document.getElementById("t3-o-rat").textContent = ratio >= 10 ? ratio.toFixed(1) : ratio.toFixed(2);
     document.getElementById("t3-o-cd").textContent = `C_D = ${(CD * 1e6).toFixed(2)} µF/cm²`;
@@ -1550,7 +1491,7 @@
     } else if (shape === "peaked" && wtHF > 1 && ratio >= 1) {
       mEl.textContent = lang === "zh" ? "平臺／轉折 (Ledge)" : "Flat Ledge / Kink";
       mEl.className = "readout-value accent";
-      mS.textContent = lang === "zh" ? "E_F 暫時釘扎" : "HF E_F pinning";
+      mS.textContent = lang === "zh" ? "直流 E_F 釘扎（平臺）" : "DC E_F pinning (ledge)";
     } else {
       mEl.textContent = lang === "zh" ? "平滑 Stretch-out" : "Smooth Stretch-out";
       mEl.className = "readout-value accent";
@@ -1559,19 +1500,13 @@
 
     const qsEl = document.getElementById("t3-o-qs");
     const qsS = document.getElementById("t3-o-qs-s");
-    if (jg > 0.3 * jDisp) {
-      qsEl.textContent = lang === "zh" ? "QS 漏電崩潰" : "QS fails (J_G)";
-      qsEl.className = "readout-value verm";
-      qsS.textContent = `J_G > C_ox·dV/dt`;
-    } else {
-      qsEl.textContent = lang === "zh" ? "QS 可用" : "QS intact";
-      qsEl.className = "readout-value accent";
-      qsS.textContent = `J_disp ≈ ${fmtDimless(jDisp)} A/cm²`;
-    }
+    qsEl.textContent = fmtPct(citFrac);
+    qsEl.className = citFrac < 0.1 ? "readout-value accent" : (citFrac >= 0.5 ? "readout-value verm" : "readout-value");
+    qsS.textContent = "C_it(ω_HF) / C_it(0)";
 
-    // Plot 3A: E_T - E_V vs log10(tau)
+    // Plot 3A: E_T - E_V vs physical trap time constant tau (log-spaced)
     const sA = document.getElementById("t3-svg-a"); sA.innerHTML = "";
-    const L = 52, R = 442, T0 = 20, B = 272, W = R - L, H = B - T0;
+    const L = 58, R = 442, T0 = 20, B = 272, W = R - L, H = B - T0;
     const xA = e => L + (e / 1.12) * W;
     const yA = lt => B - ((lt + 9) / 13) * H;
     const ltHF = Math.log10(1 / (2 * Math.PI * fHF));
@@ -1597,17 +1532,25 @@
     };
     drawTauE(0, "#0F4C81", "");
     drawTauE(0.5, "#575B5F", "4,3");
+    // Synchronized Test defect tau horizontal marker
+    const tauTestY = yA(logTauTest);
+    if (tauTestY >= T0 && tauTestY <= B) {
+      mk("line", { x1: L, y1: tauTestY, x2: R, y2: tauTestY, stroke: "#0F4C81", "stroke-width": 1.6, "stroke-dasharray": "2,2" }, sA);
+      mk("circle", { cx: R - 4, cy: tauTestY, r: 3.5, fill: "#0F4C81", stroke: "#FFFFFF", "stroke-width": 1.2 }, sA);
+      const tLblY = Math.max(T0 + 12, Math.min(B - 6, Math.abs(tauTestY - yA(ltSw)) < 16 ? tauTestY + 13 : tauTestY - 5));
+      mk("text", { x: R - 10, y: tLblY, "text-anchor": "end", fill: "#0F4C81", "font-size": 10, "font-weight": 700, ...halo }, sA).textContent = `Test τ (${fmtTime(Math.pow(10, logTauTest))})`;
+    }
     mk("text", { x: R - 6, y: yA(ltSw) - 5, "text-anchor": "end", fill: "#111111", "font-size": 10, "font-weight": 600, ...halo }, sA).textContent = "t_sweep (frozen above)";
     mk("text", { x: L + 6, y: yA(ltHF) + 12, "text-anchor": "start", fill: "#B83A2D", "font-size": 10, "font-weight": 600, ...halo }, sA).textContent = `1/ω_HF (${fmtFreq(fHF)})`;
     mk("text", { x: L + 6, y: yA(ltLF) - 5, fill: "#575B5F", "font-size": 10, ...halo }, sA).textContent = `1/ω_LF (${fmtFreq(fLF)})`;
     mk("line", { x1: L, y1: B, x2: R, y2: B, stroke: "#111111", "stroke-width": 1.2 }, sA);
     mk("line", { x1: L, y1: B, x2: L, y2: T0, stroke: "#111111", "stroke-width": 1.2 }, sA);
     for (const e of [0, 0.2, 0.4, 0.6, 0.8, 1.0]) mk("text", { x: xA(e), y: B + 16, "text-anchor": "middle", fill: "#575B5F", "font-size": 10.5 }, sA).textContent = e.toFixed(1);
-    for (const lt of [-9, -6, -3, 0, 3]) mk("text", { x: L - 6, y: yA(lt) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 10.5 }, sA).textContent = lt;
+    for (const [lt, lbl] of [[-9, "1 ns"], [-6, "1 µs"], [-3, "1 ms"], [0, "1 s"], [3, "10³ s"]]) mk("text", { x: L - 6, y: yA(lt) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 10.5 }, sA).textContent = lbl;
     mk("text", { x: (L + R) / 2, y: B + 36, "text-anchor": "middle", fill: "#111111", "font-size": 11.5, "font-weight": 600 }, sA).textContent = "E_T − E_V (eV)";
-    mk("text", { x: 14, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 11.5, "font-weight": 600 }, sA).textContent = "log₁₀(τ / s)";
+    mk("text", { x: 14, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 11.5, "font-weight": 600 }, sA).textContent = lang === "zh" ? "陷阱時間常數 τ" : "Trap time constant τ";
 
-    // Plot 3B: Phase map log10(omega*tau) vs log10(q^2 Dit / CD)
+    // Plot 3B: Phase map omega_HF*tau vs q^2 Dit / CD (log-spaced, physical ticks)
     const sB = document.getElementById("t3-svg-b"); sB.innerHTML = "";
     const xB = lx => L + ((lx + 3) / 6) * W;
     const yB = ly => B - ((ly + 2) / 4) * H;
@@ -1645,15 +1588,16 @@
 
     mk("line", { x1: L, y1: B, x2: R, y2: B, stroke: "#111111", "stroke-width": 1.2 }, sB);
     mk("line", { x1: L, y1: B, x2: L, y2: T0, stroke: "#111111", "stroke-width": 1.2 }, sB);
-    for (const lx of [-3, -2, -1, 0, 1, 2, 3]) mk("text", { x: xB(lx), y: B + 16, "text-anchor": "middle", fill: "#575B5F", "font-size": 10.5 }, sB).textContent = lx;
-    for (const ly of [-2, -1, 0, 1, 2]) mk("text", { x: L - 6, y: yB(ly) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 10.5 }, sB).textContent = ly;
-    mk("text", { x: (L + R) / 2, y: B + 36, "text-anchor": "middle", fill: "#111111", "font-size": 11.5, "font-weight": 600 }, sB).textContent = "log₁₀(ω_HF · τ)";
-    mk("text", { x: 14, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 11.5, "font-weight": 600 }, sB).textContent = "log₁₀(q²D_it / C_D)";
+    for (const [lx, lbl] of [[-3, "10⁻³"], [-2, "0.01"], [-1, "0.1"], [0, "1"], [1, "10"], [2, "100"], [3, "10³"]]) mk("text", { x: xB(lx), y: B + 16, "text-anchor": "middle", fill: "#575B5F", "font-size": 10.5 }, sB).textContent = lbl;
+    for (const [ly, lbl] of [[-2, "0.01"], [-1, "0.1"], [0, "1"], [1, "10"], [2, "100"]]) mk("text", { x: L - 6, y: yB(ly) + 4, "text-anchor": "end", fill: "#575B5F", "font-size": 10.5 }, sB).textContent = lbl;
+    mk("text", { x: (L + R) / 2, y: B + 36, "text-anchor": "middle", fill: "#111111", "font-size": 11.5, "font-weight": 600 }, sB).textContent = "ω_HF · τ";
+    mk("text", { x: 14, y: (T0 + B) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(T0 + B) / 2})`, fill: "#111111", "font-size": 11.5, "font-weight": 600 }, sB).textContent = "q²D_it / C_D";
 
     document.getElementById("t3-leg").innerHTML =
       `<span class="legend-item"><span class="swatch-box" style="background:#F2F6FA;"></span>${lang === "zh" ? "High-Low／Terman 有效區" : "Valid High-Low / Terman"}</span>` +
       `<span class="legend-item"><span class="swatch-box" style="background:#FAF2F1;"></span>${lang === "zh" ? "HF 汙染／Hump 區" : "HF C_it / Hump zone"}</span>` +
-      `<span class="legend-item"><span class="swatch-box" style="background:#ECEFF2;"></span>${lang === "zh" ? "凍結／平臺區" : "Frozen / Ledge"}</span>`;
+      `<span class="legend-item"><span class="swatch-box" style="background:#ECEFF2;"></span>${lang === "zh" ? "凍結／平臺區" : "Frozen / Ledge"}</span>` +
+      `<span class="legend-item"><span class="swatch-dot" style="background:#0F4C81;"></span>${lang === "zh" ? "Test defect τ 操作點" : "Test defect τ"}</span>`;
   }
 
   /* =========================================================
@@ -1670,7 +1614,6 @@
     const sig = Math.pow(10, parseFloat(document.getElementById("t4-sig").value));
     const dit = Math.pow(10, parseFloat(document.getElementById("t4-dit").value));
     const L_um = Math.pow(10, parseFloat(document.getElementById("t4-L").value));
-    const jg = Math.pow(10, parseFloat(document.getElementById("t4-jg").value));
 
     document.getElementById("t4-val-fcp").textContent = fmtFreq(fcp);
     document.getElementById("t4-val-tr").textContent = fmtTime(tr);
@@ -1681,7 +1624,6 @@
     document.getElementById("t4-val-sig").textContent = fmtSigma(sig);
     document.getElementById("t4-val-dit").textContent = fmtSci(dit, "cm⁻²eV⁻¹");
     document.getElementById("t4-val-L").textContent = `${L_um.toFixed(L_um < 1 ? 2 : 1)} µm`;
-    document.getElementById("t4-val-jg").textContent = fmtSci(jg, "A/cm²");
 
     const { Eg, Nc, Nv, vth } = siProps(T);
     const alpha = Math.min(0.9, vtf / dVg);
@@ -1710,10 +1652,6 @@
       artEl.textContent = lang === "zh" ? "脈衝重疊失效" : "Pulse overlap";
       artEl.className = "readout-value verm";
       artS.textContent = "t_r + t_f ≥ 1/f_CP";
-    } else if (jg > 0.2 * jCP) {
-      artEl.textContent = lang === "zh" ? "閘漏電遮蔽" : "Leakage masked";
-      artEl.className = "readout-value verm";
-      artS.textContent = "J_G > 0.2·J_CP";
     } else if (tTransit > Math.min(tr, tf)) {
       artEl.textContent = lang === "zh" ? "幾何電流偽影" : "Geometric current";
       artEl.className = "readout-value verm";
